@@ -239,3 +239,8 @@
 4. （任意）`-LocalTest` で作り、テスト用の証明書で署名して入れる。スタートに藍の「シ」のタイルと「かるシート」（英語の Windows では「Karu Sheet」）が出て、.xlsx を右クリックの「プログラムから開く」にかるシートが出る。確かめたら削除する。
 5. `.\scripts\store-screenshots.ps1` を実行する。
    - 確認: `store\screenshots\ja`・`en` に 4 枚ずつ。英語の画像は英語の画面。タブの帯（アイコン バー）・他社の製品名が写っていない。
+
+## GitHub の Releases の ZIP
+
+1. Releases から `karusheet-<版>-win64.zip` をダウンロードし、`.sha256` の値と `Get-FileHash` の結果が同じ
+2. 新しいフォルダーに展開し、LICENSE が入っている。`karusheet.exe` をダブルクリックすると起動し、アプリに出る版がリリースの版と同じ

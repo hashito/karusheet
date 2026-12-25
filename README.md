@@ -142,7 +142,7 @@ cargo test --release
 
 かるシートは [MIT ライセンス](LICENSE)のオープンソース ソフトウェアです。著作権は株式会社ハシトシステムにあります。
 
-- 入手: Microsoft Store では審査中です。それまではソースからビルドして使えます。
+- 入手: [GitHub の Releases](https://github.com/hashito/karusheet/releases/latest) から ZIP をダウンロードして展開し、`karusheet.exe` を起動します。Microsoft Store では審査中です
 - 不具合の報告・要望は GitHub の Issues へ。直してくれる場合は Pull Request を歓迎します（大きな変更は先に Issue で相談してください）
 - セキュリティの問題は Issues に書かず、GitHub の「Security」→「Report a vulnerability」から知らせてください
 - MIT ライセンスが許すのはコードの利用です。アプリの名前とアイコンは、改変版を配るときは別のものに変えてください
