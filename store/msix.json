@@ -1,0 +1,21 @@
+{
+  "_note": "MSIX の ID。Partner Center →「製品 ID」ページの値（2026-12-22 に名前を予約・Store ID 9NZCL74V6SC0）。秘密情報ではない",
+  "identityName": "hashito.39267E5F46712",
+  "publisher": "CN=C795C21A-10BF-4CE2-964B-7BE1624C65BA",
+  "publisherDisplayName": "hashito",
+  "storeId": "9NZCL74V6SC0",
+  "strings": {
+    "ja-JP": {
+      "AppName": "かるシート",
+      "AppDescription": "軽くて速い表計算アプリ。オフラインで動き、アカウントも広告もありません。",
+      "FileTypeWorkbook": "ブック",
+      "FileTypeCsv": "CSV (コンマ区切り)"
+    },
+    "en-US": {
+      "AppName": "Karu Sheet",
+      "AppDescription": "A light, fast spreadsheet app. Works offline, with no account and no ads.",
+      "FileTypeWorkbook": "Workbook",
+      "FileTypeCsv": "CSV (comma delimited)"
+    }
+  }
+}

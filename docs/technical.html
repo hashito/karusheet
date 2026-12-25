@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かるシートの技術構成</title>
+<meta name="claude:search" content="Windows 用の軽い表計算アプリ「かるシート」の技術紹介ページ。Rust と Win32 で作られた構成を、表計算のシートのような図で示し、使っているパッケージ、コードの内訳、再計算のしくみ、ビルド設定、安全対策、フォルダ構成をまとめている。白地に藍色の、スプレッドシート風の技術資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering reference shown to colleagues, calm and exact
+   IDEA the page behaves like a かるシート workbook: column letters, row numbers, merged cells, a selected range, sheet tabs
+   PICTURE the architecture drawn as a sheet of merged cells, layer by layer, the two outside packages selected
+   COLOUR the app's own: white ground, ink #2B2F36, indigo #4F5BD5 accent, tint #ECEEFB, grid #ECEDF0
+   TYPE Noto Sans JP for text, Inter for figures and code names
+   LAYOUT laptop: app bar, title + figures across the top, the sheet diagram full width; phone: stacked, sheet in 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#2B2F36,#e6e8ee);--sub:light-dark(#6b7280,#9aa1ab);--acc:light-dark(#4F5BD5,#8d96ff);--tint:light-dark(#ECEEFB,#262a4d);--line:light-dark(#E3E5EA,#2c3039);--head:light-dark(#F6F7F9,#1c1f27);--deep:light-dark(#2B2F36,#0d0f14);--on:light-dark(#ffffff,#ffffff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Yu Gothic UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.num,code,.mono{font-family:Inter,"Noto Sans JP",sans-serif}
+code{overflow-wrap:anywhere;font-size:.92em}
+pre,.scroll{overflow-x:auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lede{font-size:17px;max-width:62ch;margin:0;color:var(--ink)}
+.sub{color:var(--sub)}
+p{margin:0 0 12px}
+/* app bar */
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.book{font-weight:500;white-space:nowrap}
+.find{margin:0 auto;flex:0 1 420px;border:1px solid var(--line);border-radius:999px;padding:5px 16px;color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:none;max-width:46%}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:var(--tint);outline:none}
+/* first screen */
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig1{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig1:nth-child(3n){border-right:0}
+.fig1:nth-last-child(-n+3){border-bottom:0}
+.fig1 b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fig1 span{font-size:13px;color:var(--sub)}
+/* the sheet */
+.sheet{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ss{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));font-size:14px}
+.ss>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;min-height:58px;position:relative}
+.ss .ch,.ss .rh{background:var(--head);color:var(--sub);font:500 13px Inter,sans-serif;display:grid;place-items:center;min-height:30px;padding:4px}
+.ss .rh{min-height:58px}
+.s6{grid-column:span 6}.s3{grid-column:span 3}.s2{grid-column:span 2}.s1{grid-column:span 1}
+.ss b{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.ss small{display:block;color:var(--sub);font-size:13px;line-height:1.4;margin-top:2px}
+.ss .exe{background:var(--deep);color:#fff}
+.ss .exe small{color:#c8ccd6}
+.ss .eng{background:var(--tint)}
+.ss .os{background:var(--head)}
+.ss .pick{outline:2px solid var(--acc);outline-offset:-2px;background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
+.ss .pick::after{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--bg);z-index:2}
+.note{position:absolute;top:0;right:0;width:0;height:0;border-top:10px solid #d84b4b;border-left:10px solid transparent}
+.tabs{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--head);font-size:13px;flex-wrap:wrap}
+.tabs span{padding:3px 12px;border-radius:999px}
+.tabs .on{background:var(--tint);color:var(--acc);font-weight:700}
+.tabs em{font-style:normal;color:var(--sub);margin-left:auto}
+/* sections */
+.sec{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.lead{margin:0 0 22px;color:var(--sub);max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--sub);font-size:13px;background:var(--head)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--head);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font:13px Inter,sans-serif}
+/* bars */
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:18px;background:var(--head);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:4px}
+.fill.q{background:color-mix(in srgb,var(--acc) 45%,var(--bg))}
+.row .v{text-align:right;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 0;padding:0;list-style:none;counter-reset:s}
+.flow li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative;background:var(--bg)}
+.flow li b{display:block;font-size:15px}
+.flow li span{font-size:14px;color:var(--sub);display:block;line-height:1.5;margin-top:4px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
+.flow li.hot{border-color:var(--acc);background:var(--tint)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{font-size:15px;margin:0;color:var(--ink)}
+pre{background:var(--head);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:13.5px/1.6 Inter,"Noto Sans JP",monospace;margin:0}
+.copy{font:500 14px "Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+footer{color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flow{grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}.flow li::after{display:none}.nav{display:none}}
+@media(max-width:600px){.find{display:none}.book{margin-right:auto}.ss{grid-template-columns:repeat(2,minmax(0,1fr))}.ss .ch,.ss .rh{display:none}.s6,.s3{grid-column:span 2}.s2,.s1{grid-column:span 1}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em}table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--sub);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease-out}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo">か</div>
+  <div class="book">かるシート 0.4.0</div>
+  <div class="find">技術構成のページ ・ Rust + Win32</div>
+  <nav class="nav" aria-label="ページ内">
+    <a href="#pkg">パッケージ</a><a href="#code">コード</a><a href="#how">しくみ</a><a href="#build">ビルド</a><a href="#safe">安全</a><a href="#tree">フォルダ</a>
+  </nav>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>外部パッケージは 2 つだけ。表計算の中身は Rust で全部自前</h1>
+        <p class="lede">かるシートは Windows 用の表計算アプリ（.xlsx 対応）です。言語は Rust で、画面は Windows API を直接呼んで描きます。数式・約 500 の関数・xlsx・XML・zip の読み書きまで自分で実装し、外から借りているのは「圧縮」と「Windows API の宣言」だけです。</p>
+      </div>
+      <div class="figs" aria-label="主な数値">
+        <div class="fig1"><b>4.2 MB</b><span>exe 1 つ・インストール不要</span></div>
+        <div class="fig1"><b>2</b><span>外部パッケージ（crate）</span></div>
+        <div class="fig1"><b class="num">33,102</b><span>Rust のソース行数</span></div>
+        <div class="fig1"><b>512</b><span>Excel の関数（全 528 中）</span></div>
+        <div class="fig1"><b>約 700</b><span>Excel と結果を照合する数式</span></div>
+        <div class="fig1"><b>0 件</b><span>依存の既知の脆弱性</span></div>
+      </div>
+    </div>
+
+    <div class="sheet" role="img" aria-label="かるシートの構成図。上から exe、画面、計算エンジン、ファイル入出力、外部パッケージ 2 つ、Windows の順に重なる">
+      <div class="ss">
+        <div class="ch"></div><div class="ch">A</div><div class="ch">B</div><div class="ch">C</div><div class="ch">D</div><div class="ch">E</div><div class="ch">F</div>
+        <div class="rh">1</div>
+        <div class="s6 exe"><b>karusheet.exe</b><small>1 ファイル 4.2 MB ・ VC++ ランタイムも exe に同梱（crt-static）</small></div>
+        <div class="rh">2</div>
+        <div class="s1"><b>アクション バー</b><small>選んだ物に合う操作</small></div>
+        <div class="s1"><b>やりたいこと検索</b><small>ひらがなで探せる</small></div>
+        <div class="s1"><b>表の描画</b><small>GDI で自前描画</small></div>
+        <div class="s1"><b>グラフ・図形</b><small>GDI+ でなめらかに</small></div>
+        <div class="s1"><b>ダイアログ</b><small>項目を並べて書くだけ</small></div>
+        <div class="s1"><b>印刷・PDF</b><small>画面と同じ描画</small></div>
+        <div class="rh">3</div>
+        <div class="s2 eng"><b>book 再計算</b><small>変わったセルから依存をたどる</small></div>
+        <div class="s1 eng"><b>formula</b><small>数式の解析</small></div>
+        <div class="s1 eng"><b>eval</b><small>評価・動的配列</small></div>
+        <div class="s2 eng"><b>funcs 約 500 関数</b><small>数学・統計・文字・日付・検索・財務・REGEX</small></div>
+        <div class="rh">4</div>
+        <div class="s3 eng"><b>io: xlsx / csv の読み書き</b><small>書式・グラフ・ピボット・テーブルも</small></div>
+        <div class="s1 eng"><b>xml</b><small>先頭から読む方式</small></div>
+        <div class="s2 eng"><b>zip</b><small>展開の上限つき</small></div>
+        <div class="rh">5</div>
+        <div class="s3 pick"><b class="mono">windows-sys 0.101.0</b><small>Windows API の宣言（Microsoft 製）</small></div>
+        <div class="s3 pick"><span class="note" title="外部から借りているのはこの 2 つだけ"></span><b class="mono">miniz_oxide 0.9.1</b><small>deflate の圧縮・展開（純 Rust）</small></div>
+        <div class="rh">6</div>
+        <div class="s6 os"><b>Windows に最初から入っている DLL</b><small class="mono">user32 ・ gdi32 ・ gdiplus ・ comctl32 ・ comdlg32 ・ shell32 ・ shlwapi ・ kernel32 ほか（ネットワーク用は使わない）</small></div>
+      </div>
+      <div class="tabs"><span class="on">構成</span><span>画面 14,364 行</span><span>エンジン 18,738 行</span><em>選んだ範囲 = 外部パッケージ</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="pkg">
+  <div class="wrap two">
+    <div>
+      <h2>言語と道具</h2>
+      <p class="lead">Rust のみ。画面のフレームワークも、ゲーム エンジンも、Web 技術も使っていません。</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td data-l="項目">言語</td><td data-l="内容">Rust（edition 2021）</td></tr>
+          <tr><td data-l="項目">ツールチェーン</td><td data-l="内容"><code>rustc / cargo 1.93.1</code>、MSVC（<code>x86_64-pc-windows-msvc</code>）</td></tr>
+          <tr><td data-l="項目">画面</td><td data-l="内容">Win32 API ＋ GDI / GDI+ を直接呼ぶ</td></tr>
+          <tr><td data-l="項目">対応 OS</td><td data-l="内容">Windows 10 / 11（64 ビット）</td></tr>
+          <tr><td data-l="項目">高 DPI</td><td data-l="内容">Per-Monitor V2（マニフェストで指定）</td></tr>
+          <tr><td data-l="項目">ライセンス表記</td><td data-l="内容">MIT</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>使っているパッケージ</h2>
+      <p class="lead">Cargo.lock に載るのは自分を除いて 4 つ。直接使うのは 2 つです。</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>crate</th><th class="r">版</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td data-l="crate"><code>miniz_oxide</code></td><td data-l="版" class="r num">0.9.1</td><td data-l="用途">xlsx（中身は zip）の圧縮・展開。ビルド時はアイコンの PNG 作り</td></tr>
+          <tr><td data-l="crate"><code>windows-sys</code></td><td data-l="版" class="r num">0.101.0</td><td data-l="用途">Windows API の関数・定数の宣言</td></tr>
+          <tr><td data-l="crate" class="sub"><code>adler2</code></td><td data-l="版" class="r num sub">2.0.1</td><td data-l="用途" class="sub">miniz_oxide が使うチェックサム（間接）</td></tr>
+          <tr><td data-l="crate" class="sub"><code>windows-link</code></td><td data-l="版" class="r num sub">0.101.0</td><td data-l="用途" class="sub">windows-sys が使う DLL との結び付け（間接）</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin:16px 0 0;font-size:15px">windows-sys で有効にしている機能</p>
+      <ul class="chips" id="feat"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="code">
+  <div class="wrap two">
+    <div>
+      <h2>コードの内訳: 半分強が計算エンジン</h2>
+      <p class="lead">画面（src/ui）を外した計算エンジンはライブラリとして独立しているので、テストは画面なしで動きます。行数はフォルダごと（空行・コメント込み）。</p>
+      <div class="rows" id="bars"></div>
+    </div>
+    <div>
+      <h2>大きいファイル上位</h2>
+      <p class="lead">1 つのファイルに 1 つの役割。いちばん大きいのはコマンド処理です。</p>
+      <div class="rows" id="files"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="how">
+  <div class="wrap">
+    <h2>しくみ: 変わったところだけ計算し、変わったところだけ描く</h2>
+    <p class="lead">セルを書き換えると、変更前と後のシートを比べて変わったセルを見つけ、依存関係をたどって必要なセルだけ計算し直します。元に戻すは変更前の状態を丸ごと持つ方式ですが、データは参照カウント（Rc）で共有しているので、書き換えた部分しか複製されません。</p>
+    <ol class="flow">
+      <li><b>入力・操作</b><span>アクション バー、検索、キー操作</span></li>
+      <li><b>変更前を保存</b><span>Rc で共有、書いた所だけ複製</span></li>
+      <li class="hot"><b>差分の検出</b><span>前後のシートを比べる</span></li>
+      <li class="hot"><b>依存セルだけ再計算</b><span>参照のグラフをたどる。データ テーブルも追従</span></li>
+      <li><b>画面を描く</b><span>見えている範囲だけ GDI で</span></li>
+    </ol>
+    <div class="cards" style="margin-top:22px">
+      <div class="card"><h3>ファイルを開く</h3><p>zip を展開（miniz_oxide）→ XML を先頭から順に読む → シートを組み立て → 必要なら再計算。DOCTYPE は読み飛ばすので実体参照の爆発は起きません。</p></div>
+      <div class="card"><h3>画面</h3><p>ウィンドウは 1 枚で、ボタンも表もグラフも自前で描きます。Windows 標準の部品は文字入力の EDIT だけ。ダイアログは項目を並べて書くと上から配置されます。</p></div>
+      <div class="card"><h3>動作確認の台本</h3><p><code>karusheet.exe --shot 台本.txt</code> で操作を自動で行い、画面を PNG に残せます。全 264 コマンドを 6 通りの選択で実行して確かめています。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="build">
+  <div class="wrap two">
+    <div>
+      <h2>ビルド設定: 小さく、どこでも動く</h2>
+      <p class="lead">リリース版の設定（Cargo.toml と .cargo/config.toml）。</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>設定</th><th>値</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td data-l="設定"><code>opt-level</code></td><td data-l="値"><code>"s"</code></td><td data-l="理由">速さはほぼ同じで exe が 2 割小さい</td></tr>
+          <tr><td data-l="設定"><code>lto</code> / <code>codegen-units</code></td><td data-l="値"><code>fat</code> / <code>1</code></td><td data-l="理由">全体を見て最適化</td></tr>
+          <tr><td data-l="設定"><code>strip</code></td><td data-l="値"><code>true</code></td><td data-l="理由">デバッグ情報を外す</td></tr>
+          <tr><td data-l="設定"><code>panic</code></td><td data-l="値"><code>unwind</code></td><td data-l="理由">異常時も自動回復の控えを残す</td></tr>
+          <tr><td data-l="設定"><code>crt-static</code></td><td data-l="値">有効</td><td data-l="理由">VC++ ランタイムが無い PC でも起動</td></tr>
+          <tr><td data-l="設定"><code>build.rs</code></td><td data-l="値">資源の埋め込み</td><td data-l="理由">マニフェストとアイコン（PNG を自前で生成）</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="ph"><h2 style="margin:0">よく使うコマンド</h2><button class="copy" data-copy="cmds" type="button">コピー</button></div>
+<pre id="cmds">cargo build --release          # target\release\karusheet.exe
+cargo test --release           # 自動テスト
+cargo clippy --all-targets     # 静的解析
+cargo fmt                      # 整形
+cargo audit                    # 依存の脆弱性の確認
+.\tools\package.ps1 -Shortcut  # dist に exe と zip、ショートカット
+.\karusheet.exe --shot 台本.txt # 操作して画面を画像に残す</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="safe">
+  <div class="wrap">
+    <h2>品質と安全: 細工されたファイルでも落ちない</h2>
+    <p class="lead">知らない人の xlsx を開いても、マクロ・外部リンク・DDE は動かさず、ネットワークにも接続しません。メモリを使い切らせる細工には上限で備えています。</p>
+    <div class="two">
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>細工の種類</th><th>上限・対処</th></tr></thead>
+        <tbody>
+          <tr><td data-l="細工">zip 爆弾</td><td data-l="対処">1 部品 512 MB・合計 2 GB まで展開</td></tr>
+          <tr><td data-l="細工">シート全体を覆う配列数式</td><td data-l="対処">500 万セルを超える範囲は配列にしない</td></tr>
+          <tr><td data-l="細工">とても長い数式</td><td data-l="対処">Excel と同じ 8,192 文字まで</td></tr>
+          <tr><td data-l="細工">深い XML の入れ子</td><td data-l="対処">200 段より深い部分は読み飛ばす</td></tr>
+          <tr><td data-l="細工">保護パスワードの反復回数</td><td data-l="対処">100 万回まで</td></tr>
+          <tr><td data-l="細工">リンクの偽装</td><td data-l="対処">http / https / mailto 以外は確認。実行ファイルと共有フォルダは注意書き</td></tr>
+        </tbody>
+      </table></div>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>確認</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td data-l="確認">自動テスト（7 つのテスト群）</td><td data-l="結果">すべて成功</td></tr>
+          <tr><td data-l="確認">Excel と結果の照合</td><td data-l="結果">約 700 の数式で一致</td></tr>
+          <tr><td data-l="確認">保存したファイルを Excel 本体で開く</td><td data-l="結果">修復なし・再計算の差 0</td></tr>
+          <tr><td data-l="確認">cargo audit（RustSec）</td><td data-l="結果">既知の脆弱性 0 件</td></tr>
+          <tr><td data-l="確認">Windows Defender でソースと exe</td><td data-l="結果">脅威なし</td></tr>
+          <tr><td data-l="確認">全コマンド × 6 通りの選択</td><td data-l="結果">異常終了なし</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="tree">
+  <div class="wrap two">
+    <div>
+      <h2>フォルダ構成</h2>
+      <p class="lead"><code>dist</code> と <code>target</code> は Git の管理外です。</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>フォルダ</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td data-l="フォルダ"><code>src/</code></td><td data-l="中身">計算エンジン（book・formula・eval・ops・data・cond・numfmt）</td></tr>
+          <tr><td data-l="フォルダ"><code>src/funcs/</code></td><td data-l="中身">ワークシート関数 約 500</td></tr>
+          <tr><td data-l="フォルダ"><code>src/io/</code></td><td data-l="中身">xlsx・CSV・zip・グラフ XML・パスワード</td></tr>
+          <tr><td data-l="フォルダ"><code>src/ui/</code></td><td data-l="中身">画面（Windows 専用）</td></tr>
+          <tr><td data-l="フォルダ"><code>tests/</code></td><td data-l="中身">自動テストと Excel の答え合わせ用データ</td></tr>
+          <tr><td data-l="フォルダ"><code>tools/</code></td><td data-l="中身">配布物の作成、Excel での確認スクリプト</td></tr>
+          <tr><td data-l="フォルダ"><code>docs/</code></td><td data-l="中身">Excel との比較表、技術資料</td></tr>
+          <tr><td data-l="フォルダ"><code>dist/</code></td><td data-l="中身">配布用の exe と zip</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="ph"><h2 style="margin:0">src の中身</h2><button class="copy" data-copy="tr" type="button">コピー</button></div>
+<pre id="tr">src/
+├─ main.rs      起動
+├─ lib.rs       エンジンの入口
+├─ book.rs      ブック・再計算・元に戻す
+├─ sheet.rs     シートのデータ構造
+├─ value.rs     値・範囲・エラー
+├─ formula.rs   数式の解析
+├─ eval.rs      数式の評価
+├─ ops.rs       挿入・コピー・フィル
+├─ data.rs      並べ替え・ピボット・What-If
+├─ cond.rs      条件付き書式・入力規則
+├─ numfmt.rs    表示形式
+├─ style.rs     書式
+├─ xml.rs       XML の読み取り
+├─ platform.rs  時刻・文字コード
+├─ funcs/       math stat text date lookup fin eng info regex
+├─ io/          read write zip chart csv crypt
+└─ ui/          mod view grid action palette ribbon input edit
+                cmd cmd2 obj chart dlg pop print file gfx</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">かるシート 0.4.0 ・ 2026-12-10 時点の数値（行数は Git 管理下のファイル）。</div>
+</footer>
+
+<script>
+{
+  const feats = ["Foundation","Graphics_Gdi","Graphics_GdiPlus","Graphics_Dwm","System_LibraryLoader","System_DataExchange","System_Memory","System_Ole","System_SystemInformation","System_Time","System_Com","System_Threading","Storage_Xps","Storage_FileSystem","UI_Controls","UI_Controls_Dialogs","UI_HiDpi","UI_Input_KeyboardAndMouse","UI_Shell","UI_WindowsAndMessaging","Globalization"];
+  document.getElementById('feat').innerHTML = feats.map(f => '<li>' + f + '</li>').join('');
+
+  const groups = [
+    ["src/ui 画面", 14364, 1],
+    ["src エンジン本体", 9900, 0],
+    ["src/funcs 関数", 5393, 0],
+    ["src/io ファイル", 3445, 0],
+    ["tests テスト", 2096, 1],
+    ["tools・build ほか", 302, 1]
+  ];
+  const files = [
+    ["ui/cmd2.rs", 2115], ["data.rs", 1957], ["ops.rs", 1738], ["ui/input.rs", 1710],
+    ["ui/cmd.rs", 1347], ["funcs/stat.rs", 1292], ["io/read.rs", 1272], ["numfmt.rs", 1204]
+  ];
+  const fmt = n => n.toLocaleString('ja-JP');
+  const rows = (list, el) => {
+    const max = Math.max(...list.map(x => x[1]));
+    el.innerHTML = list.map(x => '<div class="row"><span class="t">' + x[0] + '</span><div class="track"><div class="fill' + (x[2] ? ' q' : '') + '" style="width:' + (x[1] / max * 100).toFixed(1) + '%"></div></div><span class="v">' + fmt(x[1]) + '</span></div>').join('');
+  };
+  rows(groups, document.getElementById('bars'));
+  rows(files, document.getElementById('files'));
+
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'コピーしました'; }
+      catch (e) { b.textContent = 'コピーできません'; }
+      setTimeout(() => { b.textContent = 'コピー'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>

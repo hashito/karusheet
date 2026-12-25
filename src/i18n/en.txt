@@ -1,0 +1,1902 @@
+## Karu Sheet UI strings (English). KEY<TAB>TEXT. Keys are the Japanese source strings (see ja.txt).
+## Regenerate keys with tools/i18n_check.py --write; missing ones are listed in en.missing.txt.
+## --- src/book.rs
+1つのセルに入力できるのは 32,767 文字までです	A cell can contain at most 32,767 characters
+## --- src/cond.rs
+かるシート	Karu Sheet
+この値は、このセルに定義されているデータ入力規則の制限を満たしていません。	This value doesn't match the data validation restrictions defined for this cell.
+## --- src/data.rs
+合計	Sum
+個数	Count
+平均	Average
+最大	Max
+最小	Min
+積	Product
+数値の個数	Count Numbers
+標本標準偏差	StdDev
+標準偏差	StdDevp
+標本分散	Var
+分散	Varp
+結合したセルを含む範囲は並べ替えできません。	Ranges that contain merged cells can't be sorted.
+保護されているシートではフィルターを変更できません。	You can't change filters on a protected sheet.
+データのある範囲を選んでからフィルターを設定してください。	Select a range that contains data before setting a filter.
+条件範囲が正しくありません。	The criteria range is not valid.
+条件範囲の見出し「{0}」がリストにありません。	The criteria range heading "{0}" is not in the list.
+結合したセルを含む範囲では重複を削除できません。	Duplicates can't be removed from a range that contains merged cells.
+テーブルには小計を挿入できません。先に範囲に変換してください。	Subtotals can't be inserted into a table. Convert it to a range first.
+総{0}	Grand {0}
+グループ化する行を選んでください。	Select the rows to group.
+アウトラインを作成できません。明細のすぐ下か右に集計の数式が必要です。	Can't create an outline. Summary formulas are needed directly below or to the right of the detail data.
+参照範囲が正しくありません。	The reference is not valid.
+テーブルどうしを重ねることはできません。	Tables can't overlap.
+結合したセルを含む範囲はテーブルにできません。	A range that contains merged cells can't be made into a table.
+列{0}	Column{0}
+テーブル{0}	Table{0}
+集計	Total
+その名前は使えません。	That name can't be used.
+{0}年	{0}
+{0}年 第{1}四半期	Q{1} {0}
+{0}年{1}月	{0}-{1}
+(空白)	(blank)
+合計 / {0}	Sum of {0}
+ピボットテーブルの元データがありません。	The PivotTable has no source data.
+元データに {0} 番目の列がありません。	Column {0} does not exist in the source data.
+値のフィールドが見つかりません。	Value field not found.
+(すべて)	(All)
+(複数のアイテム)	(Multiple Items)
+行ラベル	Row Labels
+列ラベル	Column Labels
+総計	Grand Total
+{0} 集計	{0} Total
+ピボットテーブルがシートに収まりません。	The PivotTable doesn't fit on the sheet.
+ピボットテーブルを広げる先に別のデータがあります。	There is other data where the PivotTable would expand.
+ピボットテーブルを更新してください。	Refresh the PivotTable.
+元データがありません。	No source data.
+値のセルを選んでください。	Select a value cell.
+ 集計	 Total
+数式入力セルには数式の入ったセルを指定してください。	The formula cell must contain a formula.
+変化させるセルには数値のセルを指定してください。	The changing cell must contain a number.
+入力セルは、データ テーブルと同じシートのセルを指定してください。	The input cell must be on the same sheet as the data table.
+代入するセルを指定してください。	Specify the input cell.
+式と入力値を含めて、2 行 2 列以上を選んでください。	Select at least 2 rows and 2 columns, including the formula and input values.
+シナリオ情報レポート	Scenario Summary
+現在の値	Current Values
+日付（または番号）と値の 2 列を、見出しを含めて選んでください。	Select two columns, dates (or numbers) and values, including headers.
+左の列は日付か数値にしてください。	The left column must contain dates or numbers.
+予測	Forecast
+下限 (95%)	Lower Bound (95%)
+上限 (95%)	Upper Bound (95%)
+時系列	Timeline
+値	Values
+隣の列にデータがありません。	There is no data in the adjacent column.
+お手本になる値を、先頭の行に 1 つ以上入力してください。	Enter at least one example value in the first row.
+入力例から規則を見つけられませんでした。例をもう 1 つ入力してみてください。	Couldn't find a pattern in the examples. Try entering one more example.
+## --- src/formula.rs
+数式が長すぎます（8192 文字まで）	The formula is too long (max 8192 characters)
+「{0}」の位置の記述を解釈できません	Can't interpret the text at "{0}"
+「{0}」が足りません	"{0}" is missing
+入れ子が深すぎます	Nesting is too deep
+「{0}」が閉じていません	"{0}" is not closed
+式が途中で終わっています	The formula ends unexpectedly
+不明なエラー値です	Unknown error value
+シート名の後に「!」が必要です	"!" is required after the sheet name
+「{0}」はここに書けません	"{0}" can't be used here
+配列定数には値だけを書けます	Array constants can contain only values
+配列定数の列数がそろっていません	Array constant rows have different numbers of columns
+「{0}」は数値ではありません	"{0}" is not a number
+外部ブックへの参照は計算できません	References to external workbooks can't be calculated
+シート「{0}」がありません	Sheet "{0}" does not exist
+{0} の引数の数が正しくありません: {1}	Wrong number of arguments for {0}: {1}
+参照が必要です	A reference is required
+「{0}」を解釈できません	Can't interpret "{0}"
+「]」が足りません	"]" is missing
+「[」の位置が正しくありません	"[" is in the wrong position
+構造化参照を解釈できません	Can't interpret the structured reference
+構造化参照の列が多すぎます	The structured reference has too many columns
+## --- src/funcs/date.rs
+年,月,日	year,month,day
+時,分,秒	hour,minute,second
+日付文字列	date_text
+時刻文字列	time_text
+シリアル値	serial_number
+シリアル値,[種類]	serial_number,[return_type]
+シリアル値,[週の基準]	serial_number,[return_type]
+日付	date
+終了日,開始日	end_date,start_date
+開始日,終了日,[方式]	start_date,end_date,[method]
+開始日,月	start_date,months
+開始日,終了日,[基準]	start_date,end_date,[basis]
+開始日,終了日,単位	start_date,end_date,unit
+開始日,終了日,[祭日]	start_date,end_date,[holidays]
+開始日,終了日,[週末],[祭日]	start_date,end_date,[weekend],[holidays]
+開始日,日数,[祭日]	start_date,days,[holidays]
+開始日,日数,[週末],[祭日]	start_date,days,[weekend],[holidays]
+## --- src/funcs/eng.rs
+数値	number
+数値,[桁数]	number,[places]
+数値1,数値2	number1,number2
+数値,移動数	number,shift_amount
+数値1,[数値2]	number1,[number2]
+数値,[しきい値]	number,[step]
+下限,[上限]	lower_limit,[upper_limit]
+数値,変換前単位,変換後単位	number,from_unit,to_unit
+実数,虚数,[虚数単位]	real_num,i_num,[suffix]
+複素数	inumber
+複素数,数値	inumber,number
+複素数1,複素数2	inumber1,inumber2
+複素数1,[複素数2],...	inumber1,[inumber2],...
+数値,変換元,変換先,[全精度],[三角換算精度]	number,from,to,[full_precision],[angle_precision]
+## --- src/funcs/fin.rs
+利率,期間,現在価値,[将来価値],[支払期日]	rate,nper,pv,[fv],[type]
+利率,期間,定期支払額,[現在価値],[支払期日]	rate,nper,pmt,[pv],[type]
+利率,期間,定期支払額,[将来価値],[支払期日]	rate,nper,pmt,[fv],[type]
+利率,定期支払額,現在価値,[将来価値],[支払期日]	rate,pmt,pv,[fv],[type]
+期間,定期支払額,現在価値,[将来価値],[支払期日],[推定値]	nper,pmt,pv,[fv],[type],[guess]
+利率,期,期間,現在価値,[将来価値],[支払期日]	rate,per,nper,pv,[fv],[type]
+利率,期間,現在価値,開始期,終了期,支払期日	rate,nper,pv,start_period,end_period,type
+利率,期,期間,現在価値	rate,per,nper,pv
+割引率,値1,[値2],...	rate,value1,[value2],...
+範囲,[推定値]	values,[guess]
+範囲,安全利率,危険利率	values,finance_rate,reinvest_rate
+割引率,キャッシュフロー,日付	rate,values,dates
+範囲,日付,[推定値]	values,dates,[guess]
+元金,利率配列	principal,schedule
+名目利率,複利計算回数	nominal_rate,npery
+実効利率,複利計算回数	effect_rate,npery
+期間,現在価値,将来価値	nper,pv,fv
+利率,現在価値,将来価値	rate,pv,fv
+取得価額,残存価額,耐用年数	cost,salvage,life
+取得価額,残存価額,耐用年数,期	cost,salvage,life,per
+取得価額,残存価額,耐用年数,期,[月]	cost,salvage,life,period,[month]
+取得価額,残存価額,耐用年数,期,[率]	cost,salvage,life,period,[factor]
+取得価額,残存価額,耐用年数,開始期,終了期,[率],[切替なし]	cost,salvage,life,start_period,end_period,[factor],[no_switch]
+取得価額,購入日,最初の期,残存価額,期,率,[基準]	cost,date_purchased,first_period,salvage,period,rate,[basis]
+整数部と分子部,分母	fractional_dollar,fraction
+小数値,分母	decimal_dollar,fraction
+受渡日,満期日,頻度,[基準]	settlement,maturity,frequency,[basis]
+受渡日,満期日,利率,利回り,償還価額,頻度,[基準]	settlement,maturity,rate,yld,redemption,frequency,[basis]
+受渡日,満期日,利率,現在価値,償還価額,頻度,[基準]	settlement,maturity,rate,pr,redemption,frequency,[basis]
+受渡日,満期日,利率,利回り,頻度,[基準]	settlement,maturity,coupon,yld,frequency,[basis]
+受渡日,満期日,現在価値,償還価額,[基準]	settlement,maturity,pr,redemption,[basis]
+受渡日,満期日,投資額,償還価額,[基準]	settlement,maturity,investment,redemption,[basis]
+受渡日,満期日,投資額,割引率,[基準]	settlement,maturity,investment,discount,[basis]
+受渡日,満期日,割引率,償還価額,[基準]	settlement,maturity,discount,redemption,[basis]
+受渡日,満期日,発行日,利率,利回り,[基準]	settlement,maturity,issue,rate,yld,[basis]
+受渡日,満期日,発行日,利率,現在価値,[基準]	settlement,maturity,issue,rate,pr,[basis]
+受渡日,満期日,割引率	settlement,maturity,discount
+受渡日,満期日,現在価値	settlement,maturity,pr
+発行日,最初の利払日,受渡日,利率,額面,頻度,[基準],[計算方式]	issue,first_interest,settlement,rate,par,frequency,[basis],[calc_method]
+発行日,受渡日,利率,額面,[基準]	issue,settlement,rate,par,[basis]
+受渡日,満期日,発行日,最初の利払日,利率,利回り,償還価額,頻度,[基準]	settlement,maturity,issue,first_coupon,rate,yld,redemption,frequency,[basis]
+受渡日,満期日,発行日,最初の利払日,利率,現在価値,償還価額,頻度,[基準]	settlement,maturity,issue,first_coupon,rate,pr,redemption,frequency,[basis]
+受渡日,満期日,最終利払日,利率,利回り,償還価額,頻度,[基準]	settlement,maturity,last_interest,rate,yld,redemption,frequency,[basis]
+受渡日,満期日,最終利払日,利率,現在価値,償還価額,頻度,[基準]	settlement,maturity,last_interest,rate,pr,redemption,frequency,[basis]
+## --- src/funcs/info.rs
+論理式1,[論理式2],...	logical1,[logical2],...
+論理式	logical
+配列1,ラムダ,...	array1,lambda,...
+[初期値],配列,ラムダ	[initial_value],array,lambda
+配列,ラムダ	array,lambda
+行数,列数,ラムダ	rows,columns,lambda
+テストの対象	value
+参照	reference
+引数	argument
+エラー値	error_val
+[値]	[value]
+[参照]	[reference]
+検査の種類	check_type
+手動	Manual
+自動	Automatic
+検査の種類,[対象範囲]	check_type,[scope]
+## --- src/funcs/lookup.rs
+行フィールド {0}	Row field {0}
+値 {0}	Value {0}
+検索値,範囲,列番号,[検索方法]	lookup_value,table_array,col_index_num,[range_lookup]
+検索値,範囲,行番号,[検索方法]	lookup_value,table_array,row_index_num,[range_lookup]
+検索値,検索範囲,戻り範囲,[見つからない場合],[一致モード],[検索モード]	lookup_value,lookup_array,return_array,[if_not_found],[match_mode],[search_mode]
+検索値,検索範囲,[一致モード],[検索モード]	lookup_value,lookup_array,[match_mode],[search_mode]
+検索値,検索範囲,[照合の種類]	lookup_value,lookup_array,[match_type]
+検査値,検査範囲または配列,[対応範囲]	lookup_value,lookup_vector_or_array,[result_vector]
+配列または参照,行番号,[列番号],[領域番号]	array_or_reference,row_num,[column_num],[area_num]
+参照,行数,列数,[高さ],[幅]	reference,rows,cols,[height],[width]
+参照文字列,[参照形式]	ref_text,[a1]
+配列	array
+行番号,列番号,[参照の種類],[参照形式],[シート名]	row_num,column_num,[abs_num],[a1],[sheet_text]
+リンク先,[別名]	link_location,[friendly_name]
+配列,含む,[空の場合]	array,include,[if_empty]
+配列,[並べ替えインデックス],[順序],[列で並べ替え]	array,[sort_index],[sort_order],[by_col]
+配列,基準1,[順序1],...	array,by_array1,[sort_order1],...
+配列,[列の比較],[回数指定]	array,[by_col],[exactly_once]
+配列,[行数],[列数]	array,[rows],[columns]
+配列,行番号1,...	array,row_num1,...
+配列,列番号1,...	array,col_num1,...
+配列1,[配列2],...	array1,[array2],...
+配列,[無視],[列方向に読む]	array,[ignore],[scan_by_column]
+ベクトル,折り返し数,[代替値]	vector,wrap_count,[pad_with]
+配列,[行数],[列数],[代替値]	array,[rows],[columns],[pad_with]
+範囲,[行の切り詰め],[列の切り詰め]	range,[trim_rows],[trim_cols]
+行フィールド,値,関数,[見出し],[合計],[並べ替え],[フィルター]	row_fields,values,function,[field_headers],[total_depth],[sort_order],[filter_array]
+行フィールド,列フィールド,値,関数,[見出し],[行合計],[行並べ替え],[列合計],[列並べ替え],[フィルター]	row_fields,col_fields,values,function,[field_headers],[row_total_depth],[row_sort_order],[col_total_depth],[col_sort_order],[filter_array]
+データフィールド,ピボットテーブル,[フィールド1],[アイテム1],...	data_field,pivot_table,[field1],[item1],...
+ソース,[代替テキスト],[サイズ],[高さ],[幅]	source,[alt_text],[sizing],[height],[width]
+[画像]	[image]
+## --- src/funcs/math.rs
+数値1,[数値2],...	number1,[number2],...
+範囲,検索条件,[合計範囲]	range,criteria,[sum_range]
+合計対象範囲,条件範囲1,条件1,...	sum_range,criteria_range1,criteria1,...
+配列1,配列2	array1,array2
+集計方法,参照1,...	function_num,ref1,...
+集計方法,オプション,参照1,...	function_num,options,ref1,...
+対象,全体	part,total
+数値,[底]	number,[base]
+x座標,y座標	x_num,y_num
+数値,指数	number,power
+数値,除数	number,divisor
+分子,分母	numerator,denominator
+数値,桁数	number,num_digits
+数値,倍数	number,multiple
+数値,基準値	number,significance
+数値,[基準値],[モード]	number,[significance],[mode]
+数値,[基準値]	number,[significance]
+総数,抜き取り数	number,number_chosen
+最小値,最大値	bottom,top
+[行],[列],[最小],[最大],[整数]	[rows],[columns],[min],[max],[integer]
+行,[列],[開始],[目盛り]	rows,[columns],[start],[step]
+数値,基数,[最小長]	number,radix,[min_length]
+文字列,基数	text,radix
+数値,[書式]	number,[form]
+文字列	text
+x,n,m,係数	x,n,m,coefficients
+次元	size
+## --- src/funcs/mod.rs
+論理式,[真の場合],[偽の場合]	logical_test,[value_if_true],[value_if_false]
+値,エラーの場合の値	value,value_if_error
+値,NAの場合の値	value,value_if_na
+論理式1,値1,...	logical_test1,value_if_true1,...
+式,値1,結果1,...	expression,value1,result1,...
+インデックス,値1,...	index_num,value1,...
+名前1,値1,計算,...	name1,name_value1,calculation,...
+引数または計算,...	parameter_or_calculation,...
+論理	Logical
+数学/三角	Math & Trig
+統計	Statistical
+日付/時刻	Date & Time
+検索/行列	Lookup & Reference
+情報	Information
+財務	Financial
+エンジニアリング	Engineering
+データベース	Database
+互換性	Compatibility
+## --- src/funcs/stat.rs
+値1,[値2],...	value1,[value2],...
+範囲,条件,[平均対象範囲]	range,criteria,[average_range]
+平均対象範囲,条件範囲1,条件1,...	average_range,criteria_range1,criteria1,...
+範囲	range
+範囲,検索条件	range,criteria
+範囲1,条件1,...	criteria_range1,criteria1,...
+最大範囲,条件範囲1,条件1,...	max_range,criteria_range1,criteria1,...
+最小範囲,条件範囲1,条件1,...	min_range,criteria_range1,criteria1,...
+配列,順位	array,k
+数値,参照,[順序]	number,ref,[order]
+配列,率	array,k
+配列,戻り値	array,quart
+配列,x,[有効桁数]	array,x,[significance]
+配列,割合	array,percent
+既知のy,既知のx	known_y's,known_x's
+x,既知のy,既知のx	x,known_y's,known_x's
+目標期日,値,タイムライン,[季節性],[補間],[集計]	target_date,values,timeline,[seasonality],[data_completion],[aggregation]
+目標期日,値,タイムライン,[信頼レベル],[季節性],[補間],[集計]	target_date,values,timeline,[confidence_level],[seasonality],[data_completion],[aggregation]
+値,タイムライン,[補間],[集計]	values,timeline,[data_completion],[aggregation]
+値,タイムライン,統計の種類,[季節性],[補間],[集計]	values,timeline,statistic_type,[seasonality],[data_completion],[aggregation]
+既知のy,[既知のx],[定数],[補正]	known_y's,[known_x's],[const],[stats]
+既知のy,[既知のx],[新しいx],[定数]	known_y's,[known_x's],[new_x's],[const]
+データ配列,区間配列	data_array,bins_array
+x範囲,確率範囲,下限,[上限]	x_range,prob_range,lower_limit,[upper_limit]
+標本数,抜き取り数	number,number_chosen
+x,平均,標準偏差	x,mean,standard_dev
+x,平均,標準偏差,関数形式	x,mean,standard_dev,cumulative
+確率,平均,標準偏差	probability,mean,standard_dev
+z,関数形式	z,cumulative
+確率	probability
+x,自由度,関数形式	x,deg_freedom,cumulative
+x,自由度	x,deg_freedom
+確率,自由度	probability,deg_freedom
+配列1,配列2,尾部,検定の種類	array1,array2,tails,type
+実測値範囲,期待値範囲	actual_range,expected_range
+x,自由度1,自由度2,関数形式	x,deg_freedom1,deg_freedom2,cumulative
+x,自由度1,自由度2	x,deg_freedom1,deg_freedom2
+確率,自由度1,自由度2	probability,deg_freedom1,deg_freedom2
+配列,x,[σ]	array,x,[sigma]
+x,α,β,関数形式,[A],[B]	x,alpha,beta,cumulative,[A],[B]
+確率,α,β,[A],[B]	probability,alpha,beta,[A],[B]
+成功数,試行回数,成功率,関数形式	number_s,trials,probability_s,cumulative
+試行回数,成功率,成功数,[成功数2]	trials,probability_s,number_s,[number_s2]
+試行回数,成功率,α	trials,probability_s,alpha
+失敗数,成功数,成功率,関数形式	number_f,number_s,probability_s,cumulative
+標本の成功数,標本数,母集団の成功数,母集団の大きさ,関数形式	sample_s,number_sample,population_s,number_pop,cumulative
+イベント数,平均,関数形式	x,mean,cumulative
+x,λ,関数形式	x,lambda,cumulative
+x,α,β,関数形式	x,alpha,beta,cumulative
+確率,α,β	probability,alpha,beta
+α,標準偏差,標本数	alpha,standard_dev,size
+標本の成功数,標本数,母集団の成功数,母集団の大きさ	sample_s,number_sample,population_s,number_pop
+失敗数,成功数,成功率	number_f,number_s,probability_s
+x,自由度,尾部	x,deg_freedom,tails
+データベース,フィールド,検索条件	database,field,criteria
+## --- src/funcs/text.rs
+文字列,[文字数]	text,[num_chars]
+文字列,開始位置,文字数	text,start_num,num_chars
+文字列,[バイト数]	text,[num_bytes]
+文字列,開始位置,バイト数	text,start_num,num_bytes
+文字列1,[文字列2],...	text1,[text2],...
+区切り文字,空を無視,文字列1,...	delimiter,ignore_empty,text1,...
+文字列1,文字列2	text1,text2
+検索文字列,対象,[開始位置]	find_text,within_text,[start_num]
+文字列,開始位置,文字数,置換文字列	old_text,start_num,num_chars,new_text
+文字列,開始位置,バイト数,置換文字列	old_text,start_num,num_bytes,new_text
+文字列,検索文字列,置換文字列,[置換対象]	text,old_text,new_text,[instance_num]
+文字列,繰り返し回数	text,number_times
+文字列,[小数点記号],[桁区切り記号]	text,[decimal_separator],[group_separator]
+値,表示形式	value,format_text
+数値,[桁数],[桁区切りなし]	number,[decimals],[no_commas]
+数値,[桁数],[桁区切り]	number,[decimals],[commas]
+数値,書式	number,format_text
+文字列,区切り,[何番目],[一致モード],[末尾一致],[見つからない場合]	text,delimiter,[instance_num],[match_mode],[match_end],[if_not_found]
+文字列,列区切り,[行区切り],[空を無視],[一致モード],[代替値]	text,col_delimiter,[row_delimiter],[ignore_empty],[match_mode],[pad_with]
+値,[書式]	value,[format]
+配列,[書式]	array,[format]
+文字列,パターン,[大文字小文字]	text,pattern,[case_sensitivity]
+文字列,パターン,[戻り値モード],[大文字小文字]	text,pattern,[return_mode],[case_sensitivity]
+文字列,パターン,置換,[何番目],[大文字小文字]	text,pattern,replacement,[occurrence],[case_sensitivity]
+## --- src/io/chart.rs
+グラフ タイトル	Chart Title
+## --- src/io/csv.rs
+行数が上限を超えたため、{0} 行目以降	Row limit exceeded; rows from {0} onward
+## --- src/io/mod.rs
+ファイルを開けません。\n{0}\n{1}	Can't open the file.\n{0}\n{1}
+このファイルは開けません。\nパスワードで暗号化されたブックか、古い形式（.xls）です。作成したアプリで暗号化を外すか、.xlsx 形式で保存し直してください。	This file can't be opened.\nIt is either a password-encrypted workbook or an old format (.xls). Remove the encryption in the app that created it, or save it again in .xlsx format.
+保存できません。\n{0}\n{1}\n\nほかのアプリで開いていないか確認してください。	Can't save.\n{0}\n{1}\n\nMake sure the file isn't open in another app.
+## --- src/io/read.rs
+ファイルが壊れているか、対応していない形式です。	The file is damaged or in an unsupported format.
+この形式（.xlsb など）には対応していません。.xlsx 形式で保存し直してください。	This format (.xlsb etc.) is not supported. Save it again in .xlsx format.
+マクロ（VBA）	Macros (VBA)
+ほかのブックへの参照	References to other workbooks
+スライサー	Slicers
+タイムライン	Timelines
+スレッド形式のコメント（メモとして読み込み）	Threaded comments (loaded as notes)
+データ モデル	Data Model
+外部データ接続	External data connections
+ActiveX コントロール	ActiveX controls
+フォーム コントロール	Form controls
+図表（ダイアグラム）	Diagrams
+セルの中の一部の文字だけに付けた書式	Formatting applied to only part of the text in a cell
+グラフ シートなど「{0}」	Chart sheets etc. "{0}"
+表示できるワークシートがありません。	There are no worksheets that can be displayed.
+ワークシートを読み込めません。ファイルが壊れている可能性があります。	Can't load the worksheet. The file may be damaged.
+ピボットテーブルの定義（表示中の値は残ります）	PivotTable definitions (displayed values are kept)
+図形のグループ化（1つずつの図形になります）	Shape grouping (shapes become individual)
+## --- src/json.rs
+JSON の {0} 文字目の後ろに余分な文字があります	Extra characters after character {0} of the JSON
+JSON が途中で終わっています	The JSON ends unexpectedly
+JSON の入れ子が深すぎます	The JSON is nested too deeply
+JSON の {0} 文字目に : がありません	Missing : at character {0} of the JSON
+JSON の {0} 文字目に , か {1} が要ります	Expected , or {1} at character {0} of the JSON
+文字列が閉じていません	Unterminated string
+\\u の後ろが足りません	Incomplete \\u escape
+\\u の後ろが 16 進ではありません	\\u is not followed by hexadecimal digits
+JSON の {0} 文字目に値がありません	Missing value at character {0} of the JSON
+## --- src/ops.rs
+配列の一部を変更することはできません。	You can't change part of an array.
+変更しようとしているセルは保護されているシート上にあります。変更するには［校閲］でシートの保護を解除してください。	The cell you're trying to change is on a protected sheet. To make changes, unprotect the sheet on the Review tab.
+保護されているシートでは挿入・削除できません。	You can't insert or delete on a protected sheet.
+この操作は結合したセルには行えません。	This operation can't be performed on merged cells.
+テーブルのセルがずれるため、この操作は行えません。	This operation can't be performed because it would shift cells in a table.
+ワークシートの端にあるデータが失われるため、挿入できません。	Can't insert because data at the edge of the worksheet would be lost.
+保護されているシートの書式は変更できません。	You can't change formatting on a protected sheet.
+保護されているシートではセルを結合できません。	You can't merge cells on a protected sheet.
+テーブルの中のセルは結合できません。	Cells in a table can't be merged.
+貼り付ける範囲が大きすぎます。	The paste range is too large.
+貼り付ける範囲がワークシートの端を超えます。	The paste range extends beyond the edge of the worksheet.
+元のシートがありません。	The source sheet does not exist.
+停止値を指定するか、範囲を小さくしてください。	Specify a stop value or select a smaller range.
+シート名は 1 ～ 31 文字にしてください。	Sheet names must be 1 to 31 characters.
+シート名に : \\ / ? * [ ] は使えません。	Sheet names can't contain : \\ / ? * [ ].
+同じ名前のシートがすでにあります。	A sheet with the same name already exists.
+ブックの構成が保護されています。［校閲］で保護を解除してください。	The workbook structure is protected. Unprotect it on the Review tab.
+ブックには表示されているシートが 1 枚以上必要です。	A workbook must contain at least one visible sheet.
+その名前は使えません。文字か _ で始め、セル番地と紛らわしくない名前にしてください。	That name can't be used. Start with a letter or _, and avoid names that look like cell references.
+その名前はすでに使われています。	That name is already in use.
+## --- src/sheet.rs
+次の値の間	Between
+次の値の間以外	Not Between
+次の値に等しい	Equal To
+次の値に等しくない	Not Equal To
+次の値より大きい	Greater Than
+次の値より小さい	Less Than
+次の値以上	Greater Than or Equal To
+次の値以下	Less Than or Equal To
+昨日	Yesterday
+今日	Today
+明日	Tomorrow
+過去7日間	In the Last 7 Days
+先週	Last Week
+今週	This Week
+来週	Next Week
+先月	Last Month
+今月	This Month
+来月	Next Month
+縦棒	Column
+横棒	Bar
+折れ線	Line
+面	Area
+円	Pie
+ドーナツ	Doughnut
+散布図	Scatter
+バブル	Bubble
+レーダー	Radar
+株価	Stock
+ヒストグラム	Histogram
+パレート図	Pareto
+ウォーターフォール	Waterfall
+じょうご	Funnel
+ツリーマップ	Treemap
+サンバースト	Sunburst
+箱ひげ図	Box and Whisker
+四角形	Rectangle
+角丸四角形	Rounded Rectangle
+楕円	Oval
+三角形	Triangle
+ひし形	Diamond
+直線	Line
+右矢印	Right Arrow
+左矢印	Left Arrow
+星	Star
+六角形	Hexagon
+吹き出し	Callout
+テキスト ボックス	Text Box
+## --- src/style.rs
+標準	Normal
+良い	Good
+悪い	Bad
+どちらでもない	Neutral
+入力	Input
+出力	Output
+計算	Calculation
+メモ	Note
+チェック セル	Check Cell
+警告文	Warning Text
+説明文	Explanatory Text
+タイトル	Title
+見出し 1	Heading 1
+見出し 2	Heading 2
+見出し 3	Heading 3
+桁区切り	Comma
+通貨	Currency
+パーセント	Percent
+アクセント 1	Accent1
+アクセント 2	Accent2
+アクセント 3	Accent3
+アクセント 4	Accent4
+アクセント 5	Accent5
+アクセント 6	Accent6
+## --- src/ui/action.rs
+セルの書式設定 (Ctrl+1)	Format Cells (Ctrl+1)
+ほかのアクション (Alt+Q)	More Actions (Alt+Q)
+## --- src/ui/ai.rs
+同じ問いが繰り返されました。args の値が受け付けられていません	The same question was repeated. The args values are not being accepted
+choice: 「{0}」は選べません。選べるもの: {1}	choice: "{0}" can't be selected. Available: {1}
+choice: 「{0}」は選べません	choice: "{0}" can't be selected
+色「{0}」が読めません。#RRGGBB の形か、{1} のどれかで指定してください	Can't read color "{0}". Use #RRGGBB or one of {1}
+{0} は既にあります。上書きするなら overwrite: true	{0} already exists. To overwrite, use overwrite: true
+シフト	Shift
+{0}（選択肢から）	{0} (from options)
+書式を貼る範囲（選んでいる範囲の書式をコピーする）	Range to paste formatting to (copies the formatting of the selected range)
+「形式を選択して貼り付け」ダイアログの項目名を args に	Put the Paste Special dialog item name in args
+やりたいこと検索の欄を開くだけの操作です。commands で一覧を取れます	This only opens the command search box. Use commands to get the list
+印刷プレビューは画面専用です。PDF は export（format: pdf）で保存できます	Print Preview is screen-only. Save a PDF with export (format: pdf)
+format の「{0}」は使えません。使えるもの: {1}	format "{0}" can't be used. Available: {1}
+format はオブジェクトで指定してください	Specify format as an object
+size は 1〜409 のポイント数です	size is a point size from 1 to 409
+{0} は {1} のどれかです	{0} is one of {1}
+格子	All Borders
+外枠	Outside Borders
+太い外枠	Thick Outside Borders
+枠なし	No Border
+下罫線	Bottom Border
+上罫線	Top Border
+左罫線	Left Border
+右罫線	Right Border
+下二重罫線	Bottom Double Border
+border は {0} か、{1} のどれかです	border is {0} or one of {1}
+要求は {"id":1,"method":"...","params":{...}} の形のオブジェクトです	A request is an object of the form {"id":1,"method":"...","params":{...}}
+lang は {0} のどれかです（{1} は使えません）	lang must be one of {0} ("{1}" is not supported)
+params はオブジェクトです	params is an object
+ほかの要求を実行中です	Another request is running
+args はオブジェクトです	args is an object
+値が足りません: {0}	Missing value: {0}
+run には id が要ります（commands で一覧を取れます）	run requires an id (use commands to get the list)
+やり直せる操作がありません	Nothing to redo
+元に戻せる操作がありません	Nothing to undo
+画像を保存できません: {0}	Can't save the image: {0}
+method がありません	No method
+「{0}」というメソッドはありません。hello, commands, run, state, select, read, write, open, save, saveAs, export, undo, redo, screenshot, close, help	No method named "{0}". hello, commands, run, state, select, read, write, open, save, saveAs, export, undo, redo, screenshot, close, help
+ファイル	File
+実行中に画面を出そうとしました	Tried to show UI while running
+「{0}」というコマンドはありません。commands で一覧を取れます	No command named "{0}". Use commands to get the list
+保存していない変更があります。捨てるなら discard: true	There are unsaved changes. To discard them, use discard: true
+設定の切り替えは画面のかるシートで行います	Settings are changed in the Karu Sheet window
+書式のコピー	Format Painter
+書式を貼る範囲	Range to paste formatting to
+範囲「{0}」が読めません。Sheet1!A1:C10 のように書きます	Can't read range "{0}". Write it like Sheet1!A1:C10
+このシートの図形・グラフは {0} 個です（0 から数える）	This sheet has {0} shapes/charts (counting from 0)
+表示していないシートは選べません	Hidden sheets can't be selected
+一度に読めるのは 10 万セルまでです。範囲を分けてください	You can read up to 100,000 cells at a time. Split the range
+シートがありません	No sheet
+write には values か format が要ります	write requires values or format
+一度に書けるのは 20 万セルまでです	You can write up to 200,000 cells at a time
+書き込み (AI)	Write (AI)
+open には path が要ります	open requires path
+saveAs には path が要ります	saveAs requires path
+まだ保存していないブックです	The workbook hasn't been saved yet
+保存できませんでした	Couldn't save
+export には path が要ります	export requires path
+PDF を保存できませんでした	Couldn't save the PDF
+format「{0}」には対応していません。pdf / xlsx / csv / csv-sjis / tsv / txt	format "{0}" is not supported. pdf / xlsx / csv / csv-sjis / tsv / txt
+保存していない変更があります。保存するか、捨てるなら discard: true	There are unsaved changes. Save them, or to discard them, use discard: true
+画面でダイアログやメニューを開いています。閉じてからもう一度送ってください	A dialog or menu is open in the window. Close it and send again
+画面が応答しません	The window is not responding
+{0} を読めません: {1}	Can't read {0}: {1}
+params は {...} のオブジェクトです	params is an object of the form {...}
+--script のファイルは [{"method":...,"params":{...}}, ...] の配列です	A --script file is an array of the form [{"method":...,"params":{...}}, ...]
+自分の場所が分かりません	Can't determine own location
+起動できません: {0}	Can't launch: {0}
+起動中のかるシートが見つかりません。--launch で起動するか、--headless で画面なしで実行します。設定の「AI からの操作を受け付ける」がオフのときも見つかりません	No running Karu Sheet found. Launch one with --launch, or run without a window using --headless. It also can't be found when the "Accept operations from AI" setting is off
+かるシートが複数起動しています。--pid で選んでください: {0}	Multiple instances of Karu Sheet are running. Choose one with --pid: {0}
+かるシートにつなげません（ほかの要求を処理中かもしれません）	Can't connect to Karu Sheet (it may be processing another request)
+送れませんでした	Couldn't send
+返事がありません	No response
+## --- src/ui/chart.rs
+系列{0}	Series{0}
+データがありません	No data
+増加	Increase
+減少	Decrease
+画像を表示できません	Can't display the image
+## --- src/ui/cmd.rs
+下太罫線	Thick Bottom Border
+上罫線と下罫線	Top and Bottom Border
+内側の横線	Inside Horizontal Border
+内側の縦線	Inside Vertical Border
+格子（点線）	All Borders (Dotted)
+なし	None
+細線	Thin
+中線	Medium
+破線	Dashed
+点線	Dotted
+太線	Thick
+二重線	Double
+極細線	Hair
+中破線	Medium Dashed
+一点鎖線	Dash Dot
+中一点鎖線	Medium Dash Dot
+二点鎖線	Dash Dot Dot
+中二点鎖線	Medium Dash Dot Dot
+斜め一点鎖線	Slanted Dash Dot
+左詰め	Left
+中央揃え	Center
+右詰め	Right
+繰り返し	Fill
+両端揃え	Justify
+選択範囲内で中央	Center Across Selection
+均等割り付け	Distributed
+上詰め	Top
+下詰め	Bottom
+塗りつぶし	Solid
+75% 灰色	75% Gray
+50% 灰色	50% Gray
+25% 灰色	25% Gray
+12.5% 灰色	12.5% Gray
+6.25% 灰色	6.25% Gray
+横縞	Horizontal Stripe
+縦縞	Vertical Stripe
+右下がり斜線	Reverse Diagonal Stripe
+右上がり斜線	Diagonal Stripe
+左下がり格子	Diagonal Crosshatch
+極太格子	Thick Diagonal Crosshatch
+実線 横	Thin Horizontal Stripe
+実線 縦	Thin Vertical Stripe
+実線 右下がり	Thin Reverse Diagonal Stripe
+実線 右上がり	Thin Diagonal Stripe
+実線 格子	Thin Horizontal Crosshatch
+実線 斜め格子	Thin Diagonal Crosshatch
+メニュー	Menu
+シートが保護されているため、この操作はできません。\n[校閲] タブの [シートの保護] で解除できます。	This operation can't be performed because the sheet is protected.\nYou can unprotect it with [Protect Sheet] on the [Review] tab.
+値と数値の書式	Values & Number Formatting
+数式	Formulas
+数式と数値の書式	Formulas & Number Formatting
+書式設定	Formatting
+罫線なし	No Borders
+列幅	Column Widths
+行/列の入れ替え	Transpose
+リンク貼り付け	Paste Link
+形式を選択して貼り付け...	Paste Special...
+フォント	Font
+その他...	More...
+フォント サイズ	Font Size
+サイズ (1～409)	Size (1-409)
+太字	Bold
+斜体	Italic
+下線	Underline
+二重下線	Double Underline
+下線（会計）	Single Accounting Underline
+二重下線（会計）	Double Accounting Underline
+取り消し線	Strikethrough
+その他の罫線...	More Borders...
+塗りつぶしなし	No Fill
+塗りつぶしの色	Fill Color
+フォントの色	Font Color
+縦位置	Vertical Alignment
+横位置	Horizontal Alignment
+折り返し	Wrap Text
+左回りに回転	Rotate Counterclockwise
+右回りに回転	Rotate Clockwise
+縦書き	Vertical Text
+左へ 90 度回転	Rotate Text Up
+右へ 90 度回転	Rotate Text Down
+回転なし	No Rotation
+セルの配置の設定...	Format Cell Alignment...
+文字の方向	Orientation
+インデント	Indent
+セルを結合して中央揃え	Merge & Center
+横方向に結合	Merge Across
+セルの結合	Merge Cells
+セル結合の解除	Unmerge Cells
+その他の表示形式...	More Number Formats...
+小数点以下の桁数	Decimal Places
+セルのスタイル	Cell Styles
+セルの挿入...	Insert Cells...
+シートの行を挿入	Insert Sheet Rows
+シートの列を挿入	Insert Sheet Columns
+シートの挿入	Insert Sheet
+セルの削除...	Delete Cells...
+シートの行を削除	Delete Sheet Rows
+シートの列を削除	Delete Sheet Columns
+シートの削除	Delete Sheet
+右方向にシフト	Shift Cells Right
+下方向にシフト	Shift Cells Down
+行全体	Entire Row
+列全体	Entire Column
+左方向にシフト	Shift Cells Left
+上方向にシフト	Shift Cells Up
+セルの挿入	Insert Cells
+セルの削除	Delete Cells
+行の高さ...	Row Height...
+行の高さの自動調整	AutoFit Row Height
+列の幅...	Column Width...
+列の幅の自動調整	AutoFit Column Width
+既定の幅...	Default Width...
+非表示/再表示	Hide & Unhide
+行を表示しない	Hide Rows
+列を表示しない	Hide Columns
+シートを表示しない	Hide Sheet
+行の再表示	Unhide Rows
+列の再表示	Unhide Columns
+シートの再表示...	Unhide Sheet...
+シート名の変更...	Rename Sheet...
+シートの移動またはコピー...	Move or Copy Sheet...
+シート見出しの色	Tab Color
+シートの保護...	Protect Sheet...
+セルのロック	Lock Cell
+セルの書式設定...	Format Cells...
+行の高さ	Row Height
+高さ (0～409)	Height (0-409)
+列の幅	Column Width
+幅 (0～255)	Width (0-255)
+既定の幅	Default Width
+標準の列幅	Standard column width
+下方向へコピー (Ctrl+D)	Fill Down (Ctrl+D)
+右方向へコピー (Ctrl+R)	Fill Right (Ctrl+R)
+上方向へコピー	Fill Up
+左方向へコピー	Fill Left
+連続データの作成...	Series...
+フラッシュ フィル (Ctrl+E)	Flash Fill (Ctrl+E)
+フィル	Fill
+連続データ	Series
+行	Rows
+列	Columns
+種類	Type
+加算	Linear
+乗算	Growth
+日付（日）	Date (Day)
+日付（週日）	Date (Weekday)
+日付（月）	Date (Month)
+日付（年）	Date (Year)
+増分値	Step value
+停止値（省略可）	Stop value (optional)
+すべてクリア	Clear All
+書式のクリア	Clear Formats
+数式と値のクリア	Clear Contents
+メモのクリア	Clear Notes
+ハイパーリンクのクリア	Clear Hyperlinks
+クリア	Clear
+昇順	Sort Ascending
+降順	Sort Descending
+ユーザー設定の並べ替え...	Custom Sort...
+フィルター	Filter
+再適用	Reapply
+検索... (Ctrl+F)	Find... (Ctrl+F)
+置換... (Ctrl+H)	Replace... (Ctrl+H)
+ジャンプ... (Ctrl+G)	Go To... (Ctrl+G)
+条件を選択してジャンプ...	Go To Special...
+条件付き書式	Conditional Formatting
+定数	Constants
+データの入力規則	Data Validation
+選んだシートを削除しますか?\nシートの内容も消えます（元に戻す で取り消せます）。	Delete the selected sheets?\nTheir contents will also be removed (you can reverse this with Undo).
+シート名の変更	Rename Sheet
+シート名	Sheet name
+(末尾へ移動)	(move to end)
+シートの移動またはコピー	Move or Copy
+挿入先（前）	Before sheet
+コピーを作成する	Create a copy
+シートのコピー	Copy Sheet
+シートの移動	Move Sheet
+色なし	No Color
+ブックが保護されているため、シートの構成は変更できません。	The workbook is protected, so the sheet structure can't be changed.
+表示するシートが少なくとも 1 枚必要です。	At least one sheet must remain visible.
+表示していないシートはありません。	There are no hidden sheets.
+シートの再表示	Unhide Sheet
+シート保護の解除	Unprotect Sheet
+パスワード	Password
+パスワードが正しくありません。	The password is incorrect.
+このブックの保護方式には対応していません。作成したアプリで解除してください。	This workbook's protection method is not supported. Remove it in the app that created it.
+シートの保護	Protect Sheet
+ロックされたセルを変更できないようにします。\nパスワードは省略できます。忘れると解除できません。	Prevents changes to locked cells.\nThe password is optional. If you forget it, you can't unprotect the sheet.
+確認のため再入力	Re-enter to confirm
+2つのパスワードが一致しません。	The two passwords don't match.
+シートの追加・削除・名前の変更をできないようにしました	Adding, deleting and renaming sheets is now disabled
+ブックの保護を解除しました	Workbook protection removed
+ズーム	Zoom
+倍率 (10～400%)	Magnification (10-400%)
+選んだセルの上と左を固定	Freeze above and left of the selected cell
+先頭行の固定	Freeze Top Row
+先頭列の固定	Freeze First Column
+固定の解除	Unfreeze Panes
+固定する範囲が画面に収まりません。もっと上か左のセルを選んでください。	The area to freeze doesn't fit on the screen. Select a cell further up or to the left.
+\n\nよく使うキー\nAlt+Q または F1 やりたいこと検索\nF2 編集　F4 絶対参照・繰り返し　F9 再計算\nCtrl+1 セルの書式設定　Ctrl+T テーブル\nCtrl+Shift+L フィルター　Ctrl+E フラッシュ フィル\nCtrl+; 今日の日付　Ctrl+: 今の時刻\nAlt+Enter セル内で改行　Alt+↓ リストを開く\nCtrl+PageUp / PageDown シートの切り替え	\n\nCommon keys\nAlt+Q or F1  Command search\nF2  Edit   F4  Absolute reference / Repeat   F9  Recalculate\nCtrl+1  Format Cells   Ctrl+T  Table\nCtrl+Shift+L  Filter   Ctrl+E  Flash Fill\nCtrl+;  Today's date   Ctrl+:  Current time\nAlt+Enter  New line in cell   Alt+Down  Open list\nCtrl+PageUp / PageDown  Switch sheets
+表示形式	Number Format
+結合するセルを 2 つ以上選んでください。	Select two or more cells to merge.
+セルを結合すると、左上の端にあるセルの値だけが残り、ほかの値は消えます。\n続けますか?	Merging cells keeps only the upper-left value and discards the other values.\nContinue?
+{0}の{1}	{1} of {0}
+ユーザー定義（下の欄に入力）	Custom (enter below)
+変更しない	No change
+斜線（右下がり）	Diagonal (down)
+斜線（右上がり）	Diagonal (up)
+セルの書式設定	Format Cells
+分類	Category
+例: #,##0.00 / yyyy/mm/dd / [赤]0;-0 / 0"個"	e.g. #,##0.00 / yyyy/mm/dd / [Red]0;-0 / 0" pcs"
+配置	Alignment
+角度 (-90～90)	Degrees (-90 to 90)
+折り返して全体を表示する	Wrap text
+縮小して全体を表示する	Shrink to fit
+セルを結合する	Merge cells
+フォント名	Font
+サイズ	Size
+文字飾り	Effects
+上付き	Superscript
+下付き	Subscript
+色	Color
+罫線	Border
+位置	Position
+線の種類	Line style
+線の色	Line color
+背景色	Background color
+パターン	Pattern style
+パターンの色	Pattern color
+保護	Protection
+ロック	Locked
+数式を表示しない	Hidden
+シートを保護したときに有効になります。	Takes effect when the sheet is protected.
+サンプル: {0}	Sample: {0}
+挿入	Insert
+削除	Delete
+名前の変更...	Rename...
+移動またはコピー...	Move or Copy...
+コピー	Copy
+非表示	Hide
+再表示...	Unhide...
+すべてのシートを選択	Select All Sheets
+作業グループの解除	Ungroup Sheets
+切り取り	Cut
+貼り付け	Paste
+グラフの種類の変更...	Change Chart Type...
+データの選択...	Select Data...
+グラフの書式設定...	Format Chart...
+系列の書式設定...	Format Data Series...
+画像として保存...	Save as Picture...
+文字の編集...	Edit Text...
+サイズと書式...	Size and Properties...
+回転の角度...	Rotation...
+最前面へ移動	Bring to Front
+最背面へ移動	Send to Back
+値の貼り付け	Paste Values
+コピーしたセルの挿入	Insert Copied Cells
+挿入...	Insert...
+削除...	Delete...
+再表示	Unhide
+並べ替え	Sort
+選択したセルの値で絞り込む	Filter by Selected Cell's Value
+選択したセルの色で絞り込む	Filter by Selected Cell's Color
+テーブル	Table
+集計行	Total Row
+範囲に変換	Convert to Range
+ピボットテーブル	PivotTable
+更新	Refresh
+フィールドの設定...	Field Settings...
+明細の表示	Show Details
+メモの編集...	Edit Note...
+メモの挿入...	Insert Note...
+メモの削除	Delete Note
+文字列を数値に変換する	Convert to Number
+ドロップダウン リストから選択	Pick From Drop-down List
+ふりがなの表示	Show Phonetic Field
+名前の定義...	Define Name...
+リンク...	Link...
+リンクの削除	Remove Link
+参照「{0}」が正しくありません。	The reference "{0}" is not valid.
+## --- src/ui/cmd2.rs
+濃い赤の文字、明るい赤の背景	Dark red text, light red fill
+濃い黄色の文字、黄色の背景	Dark yellow text, yellow fill
+濃い緑の文字、緑の背景	Dark green text, green fill
+明るい赤の背景	Light red fill
+赤の文字	Red text
+下で指定した色	Color specified below
+青	Blue
+緑	Green
+赤	Red
+オレンジ	Orange
+水色	Light Blue
+紫	Purple
+緑、黄、赤	Green, Yellow, Red
+赤、黄、緑	Red, Yellow, Green
+緑、白、赤	Green, White, Red
+赤、白、青	Red, White, Blue
+白、赤	White, Red
+赤、白	Red, White
+緑、白	Green, White
+緑、黄	Green, Yellow
+3つの矢印	3 Arrows
+3つの矢印（灰色）	3 Arrows (Gray)
+3つのフラグ	3 Flags
+3つの信号	3 Traffic Lights
+3つの信号（枠あり）	3 Traffic Lights (Rimmed)
+3つの図形	3 Signs
+3つの記号（丸囲み）	3 Symbols (Circled)
+3つの記号	3 Symbols
+4つの矢印	4 Arrows
+4つの矢印（灰色）	4 Arrows (Gray)
+赤から黒	Red To Black
+4つの評価	4 Ratings
+4つの信号	4 Traffic Lights
+5つの矢印	5 Arrows
+5つの矢印（灰色）	5 Arrows (Gray)
+5つの評価	5 Ratings
+5つの白黒丸	5 Quarters
+ジャンプ	Go To
+参照先	Reference
+セル選択...	Special...
+空白セル	Blanks
+アクティブ セル領域	Current region
+オブジェクト	Objects
+最後のセル	Last cell
+可視セル	Visible cells only
+参照元	Precedents
+結合したセル	Merged cells
+選択オプション	Selection options
+最大値	Max
+最小値	Min
+その他の関数...	More Functions...
+選択範囲から名前を作成	Create from Selection
+上端行	Top row
+左端列	Left column
+下端行	Bottom row
+右端列	Right column
+名前の作成	Create Names
+見出しとデータを含む範囲を選んでください。	Select a range that contains headings and data.
+名前は定義されていません。	No names are defined.
+名前の貼り付け	Paste Name
+これ以上の参照元はありません	There are no more precedents
+これ以上の参照先はありません	There are no more dependents
+ほかのシートへの参照は矢印に表示されません	References to other sheets are not shown as arrows
+シートのエラー チェックが完了しました。エラーはありません。	The error check of the sheet is complete. No errors found.
+数値が文字列として保存されています（右クリックで変換できます）	Number stored as text (right-click to convert)
+周りのセルと数式が違います	Inconsistent formula with surrounding cells
+　（{0} 件）	 ({0})
+計算方法の設定	Calculation Options
+手動（F9 で計算）	Manual (calculate with F9)
+反復計算を行う（循環参照を許す）	Enable iterative calculation (allow circular references)
+最大反復回数	Maximum iterations
+変化の最大値	Maximum change
+フィルター オプションの設定	Advanced Filter
+リスト範囲	List range
+検索条件範囲	Criteria range
+抽出先（空欄なら同じ場所）	Copy to (blank for same location)
+重複するレコードは無視する	Unique records only
+フィルター オプション	Advanced Filter
+{0} 件が見つかりました	{0} found
+分割する列を 1 列だけ選んでください。	Select just one column to split.
+区切り位置	Text to Columns
+タブ	Tab
+セミコロン (;)	Semicolon (;)
+カンマ (,)	Comma (,)
+スペース（全角も）	Space (incl. full-width)
+その他の文字	Other
+連続した区切り文字は 1 文字として扱う	Treat consecutive delimiters as one
+" で囲んだ部分は分けない	Don't split text enclosed in "
+固定長で分ける位置（例 3,8）	Fixed-width split positions (e.g. 3,8)
+文字列にする列（例 1,3）	Columns to treat as text (e.g. 1,3)
+ ｜ 	 | 
+右のセルに既にデータがあります。置き換えますか?	There is already data in the cells to the right. Replace it?
+フラッシュ フィル	Flash Fill
+{0} 個のセルに入力しました	Filled {0} cells
+列 {0}	Column {0}
+重複の削除	Remove Duplicates
+先頭行を見出しとして使う	My data has headers
+重複を調べる列	Columns to check for duplicates
+重複する値は見つかりませんでした。	No duplicate values were found.
+重複する {0} 個の値を削除しました。{1} 個の一意の値が残っています。	{0} duplicate values removed. {1} unique values remain.
+無効なデータ: {0} 個（消すには [数式] の [矢印の削除]）	Invalid data: {0} (to clear, use [Remove Arrows] on the [Formulas] tab)
+統合の設定	Consolidate
+集計の方法	Function
+範囲 1	Range 1
+範囲 2	Range 2
+範囲 3	Range 3
+範囲 4	Range 4
+上端行を見出しにする	Use labels in top row
+左端列を見出しにする	Use labels in left column
+結果は、今選んでいるセルから書き出します。	Results are written starting from the currently selected cell.
+統合	Consolidate
+ゴール シーク	Goal Seek
+数式入力セル	Set cell
+目標値	To value
+変化させるセル	By changing cell
+目標値には数値を入力してください。	Enter a number for To value.
+{0}\n変化させるセルの値: {1}\n\nこの結果を残しますか?	{0}\nChanging cell value: {1}\n\nKeep this result?
+データ テーブル	Data Table
+左端と上端に値、左上に数式を置いた範囲を選んでから使います。	Select a range with values in the left column and top row and a formula in the top-left cell first.
+行の代入セル	Row input cell
+列の代入セル	Column input cell
+予測シート	Forecast Sheet
+予測する期間の数	Number of periods to forecast
+アウトラインの自動作成	Auto Outline
+グループ化	Group
+グループ解除	Ungroup
+小計	Subtotal
+グループの基準	At each change in
+集計するフィールド	Add subtotal to
+現在の小計をすべて置き換える	Replace current subtotals
+グループごとに改ページを挿入する	Page break between groups
+先に基準の列で並べ替えておきます。	Sort by the grouping column first.
+すべて削除	Remove All
+数値に変換	Convert to Number
+シート: {0}\nデータのあるセル: {1}\n数式: {2}\nテーブル: {3}\n図形とグラフ: {4}\nメモ: {5}\n名前: {6}\n\nこのシートの最後のセル: {7}	Sheet: {0}\nCells with data: {1}\nFormulas: {2}\nTables: {3}\nShapes and charts: {4}\nNotes: {5}\nNames: {6}\n\nLast cell on this sheet: {7}
+このブックの内容は、すべて .xlsx 形式で保存できます。	All contents of this workbook can be saved in .xlsx format.
+次の内容は、保存すると失われます。\n\n・{0}	The following will be lost when you save.\n\n- {0}
+テーブルの作成	Create Table
+データ範囲	Data range
+先頭行をテーブルの見出しとして使う	My table has headers
+ピボットテーブルの作成	Create PivotTable
+表または範囲	Table or range
+配置する場所	Location
+新しいシート	New Worksheet
+指定した場所	Existing Worksheet
+場所	Location
+見出しのある、2 行以上の表を指定してください。\n空白の見出しは使えません。	Specify a table with headers and at least 2 rows.\nBlank headers are not allowed.
+ピボットテーブル{0}	PivotTable{0}
+場所が正しくありません。	The location is not valid.
+すべて更新	Refresh All
+検索と置換	Find & Replace
+検索	Find
+検索する文字列	Find what
+置換後の文字列	Replace with
+検索場所	Within
+シート	Sheet
+ブック	Workbook
+検索方向	Search
+検索対象	Look in
+大文字と小文字を区別する	Match case
+セル内容が完全に同一であるものを検索する	Match entire cell contents
+* は任意の文字列、? は任意の 1 文字です。	* matches any text, ? matches any single character.
+次を検索	Find Next
+すべて検索	Find All
+置換	Replace
+すべて置換	Replace All
+検索条件に一致するデータが見つかりません。	No matching data was found.
+{0}!{1}　{2}	{0}!{1}  {2}
+{0} 個のセルが見つかりました	{0} cell(s) found
+移動	Go To
+{0} 件を置換しました。	Replaced {0} item(s).
+置換する対象が見つかりません。	Nothing to replace was found.
+「{0}」は見つかりません。	"{0}" was not found.
+表示していないシートへは移動できません。	Cannot go to a hidden sheet.
+名前の定義	Define Name
+参照が正しくありません。	The reference is not valid.
+定義された名前はありません	No names defined
+図形やグラフはありません。	There are no shapes or charts.
+範囲が大きすぎます。範囲を選び直してください。	The range is too large. Select a different range.
+該当するセルが見つかりません。	No cells were found.
+オート SUM	AutoSum
+すべて	All
+関数の挿入	Insert Function
+関数名	Function name
+絞り込み	Filter
+{0}\n（{1}）	{0}\n({1})
+引数{0}（省略可）	Argument {0} (optional)
+関数の引数 - {0}	Function Arguments - {0}
+{0}\n\n数式の結果 = {1}	{0}\n\nFormula result = {1}
+{0}　　{1}　　({2})	{0}    {1}    ({2})
+名前の管理	Name Manager
+閉じる	Close
+新規作成	New
+編集	Edit
+名前の削除	Delete Name
+名前の編集	Edit Name
+新しい名前	New Name
+名前	Name
+参照範囲（数式も可）	Refers to (formulas allowed)
+コメント	Comment
+数式の入ったセルを選んでください。	Select a cell that contains a formula.
+数式の検証	Evaluate Formula
+検証	Evaluate
+最後まで	To End
+並べ替えるデータを選んでください。	Select the data to sort.
+(なし)	(None)
+セルの色を上に	Cell Color on Top
+フォントの色を上に	Font Color on Top
+先頭行をデータの見出しとして使用する	My data has headers
+左右に並べ替える（キーは行番号）	Sort left to right (keys are row numbers)
+最優先されるキー	Sort by
+次に優先されるキー	Then by
+順序	Order
+上に置く色	Color on top
+フィルターが設定されていません。	No filter is applied.
+フィルターの範囲の外です。	Outside the filter range.
+{0} レコード中 {1} 個が見つかりました	{1} of {0} records found
+シートが保護されているため、フィルターは変更できません。	The sheet is protected, so the filter cannot be changed.
+(空白セル)	(Blanks)
+フィルター: {0}	Filter: {0}
+条件...	Custom...
+解除	Clear
+表示する項目を 1 つ以上選んでください。	Select at least one item to show.
+に等しい	equals
+に等しくない	does not equal
+より大きい	is greater than
+より小さい	is less than
+以上	is greater than or equal to
+以下	is less than or equal to
+を含む	contains
+を含まない	does not contain
+で始まる	begins with
+で終わる	ends with
+フィルターの条件	Custom Filter
+値の条件	Value condition
+値 1	Value 1
+条件 1	Condition 1
+組み合わせ	Combine
+AND（両方）	AND (both)
+OR（どちらか）	OR (either)
+値 2	Value 2
+条件 2	Condition 2
+トップテン	Top 10
+使わない	Off
+上位	Top
+下位	Bottom
+平均より上	Above Average
+平均より下	Below Average
+数	Count
+単位	Unit
+項目	Items
+セルの色	Cell Color
+設定	Settings
+入力値の種類	Allow
+すべての値	Any value
+整数	Whole number
+小数点数	Decimal
+リスト	List
+時刻	Time
+文字列（長さ指定）	Text length
+ユーザー設定（数式）	Custom (formula)
+データ	Data
+値・元の値・数式	Value / Source / Formula
+最大値（～の間のとき）	Maximum (for between)
+空白を無視する	Ignore blank
+ドロップダウン リストから選択する	In-cell dropdown
+リストは「りんご,みかん,ぶどう」のように書くか、範囲を選びます。	Type a list like "apple,orange,grape", or select a range.
+入力時メッセージ	Input Message
+セルを選択したときに表示する	Show input message when cell is selected
+メッセージ	Message
+エラー メッセージ	Error Alert
+無効なデータが入力されたらエラーを表示する	Show error alert after invalid data is entered
+スタイル	Style
+停止	Stop
+注意	Warning
+値を入力してください。	Enter a value.
+{0}　({1})	{0}  ({1})
+シナリオの登録と管理	Scenario Manager
+表示	View
+追加	Add
+シナリオの表示	Show Scenario
+シナリオの追加	Add Scenario
+シナリオ名	Scenario name
+変化させるセルが正しくありません。	The changing cells are not valid.
+シナリオの値	Scenario Values
+シナリオの削除	Delete Scenario
+シナリオの情報	Scenario Summary
+結果を出力するセル	Result cells
+セルの強調表示ルール	Highlight Cells Rules
+指定の値より大きい...	Greater Than...
+指定の値より小さい...	Less Than...
+指定の範囲内...	Between...
+指定の値に等しい...	Equal To...
+指定の値以上...	Greater Than or Equal To...
+指定の値以下...	Less Than or Equal To...
+文字列...	Text That Contains...
+日付...	A Date Occurring...
+重複する値...	Duplicate Values...
+一意の値...	Unique Values...
+空白...	Blanks...
+エラー...	Errors...
+上位/下位ルール	Top/Bottom Rules
+上位 10 項目...	Top 10 Items...
+上位 10%...	Top 10%...
+下位 10 項目...	Bottom 10 Items...
+下位 10%...	Bottom 10%...
+平均より上...	Above Average...
+平均より下...	Below Average...
+データ バー	Data Bars
+グラデーション: {0}	Gradient: {0}
+単色: {0}	Solid: {0}
+カラー スケール	Color Scales
+アイコン セット	Icon Sets
+数式を使ったルール...	Use a Formula...
+選択したセルからルールをクリア	Clear Rules from Selected Cells
+シート全体からルールをクリア	Clear Rules from Entire Sheet
+ルールの管理...	Manage Rules...
+ルールのクリア	Clear Rules
+値または数式	Value or formula
+（使いません）	(Not used)
+条件	Condition
+次の値を含む	Containing
+次の値を含まない	Not containing
+次の値で始まる	Beginning with
+次の値で終わる	Ending with
+期間	Period
+対象	Target
+空白のセル	Blank cells
+空白でないセル	Non-blank cells
+エラーのセル	Error cells
+エラーでないセル	Non-error cells
+項目の数	Number of items
+数式が TRUE になるセルに書式を付けます。左上のセルを基準に書きます。例: =$B2>100	Formats cells where the formula is TRUE. Write it relative to the top-left cell. Example: =$B2>100
+書式	Format
+文字の色	Font color
+セルの値が{0}: {1}{2}	Cell value {0}: {1}{2}
+数式: ={0}	Formula: ={0}
+「{0}」{1}	"{0}" {1}
+日付: {0}	Date: {0}
+ 項目	 items
+重複する値	Duplicate values
+一意の値	Unique values
+空白	Blanks
+空白でない	No blanks
+エラー	Errors
+エラーでない	No errors
+アイコン: {0}	Icons: {0}
+{0}　→ {1}	{0}  -> {1}
+条件付き書式ルールの管理	Conditional Formatting Rules Manager
+上にあるルールほど優先されます。	Rules higher in the list take precedence.
+上へ	Move Up
+下へ	Move Down
+ルールの編集	Edit Rule
+適用先	Applies to
+値・数式	Value / Formula
+条件を満たす場合は停止	Stop If True
+棒・アイコンのみ表示（値を隠す）	Show bar/icon only (hide value)
+アイコンの順序を逆にする	Reverse icon order
+適用先が正しくありません。	Applies to range is not valid.
+テーブルの中のセルを選んでください。	Select a cell in a table.
+テーブル名	Table name
+テーブルのサイズ変更	Resize Table
+新しい範囲	New range
+見出しの行は同じ位置にしてください。	Keep the header row in the same position.
+集計行を外してから変更してください。	Remove the total row before resizing.
+見出しの行を変えずに、ほかのテーブルと重ならない範囲を指定してください。	Specify a range that keeps the header row and does not overlap other tables.
+淡色	Light
+中間	Medium
+濃色	Dark
+テーブル スタイル	Table Styles
+集計行を消す	Hide Total Row
+縞模様	Banded Rows
+最初の列	First Column
+最後の列	Last Column
+テーブルを標準の範囲に変換しますか?	Convert the table to a normal range?
+計算なし	No Calculation
+総計に対する比率	% of Grand Total
+行集計に対する比率	% of Row Total
+列集計に対する比率	% of Column Total
+フィールドの設定 - {0}	Field Settings - {0}
+行と列	Rows and Columns
+行 {0}	Row {0}
+{0}（集計フィールド）	{0} (Calculated Field)
+　集計方法	  Summarize by
+　計算の種類	  Show values as
+フィルター {0}	Filter {0}
+値のフィールドを 1 つ以上選んでください。	Select at least one value field.
+ピボットテーブルの中のセルを選んでください。	Select a cell in a PivotTable.
+絞り込み: {0}	Filter: {0}
+日付のグループ化	Group Dates
+フィールド	Field
+まとめない	Don't group
+年	Years
+四半期	Quarters
+月	Months
+集計フィールド	Calculated Field
+フィールド1	Field1
+使えるフィールド: {0}\n各フィールドの合計を使って計算します（例: =売上/数量）。数式を空にすると削除します。	Available fields: {0}\nCalculated from the sum of each field (e.g. =Sales/Quantity). Clear the formula to delete it.
+元のデータの列と重ならない名前を付けてください。	Use a name that doesn't match a column in the source data.
+数式を読み取れません。フィールド名と演算子（+ - * / など）で書いてください。	Cannot read the formula. Use field names and operators (+ - * / etc.).
+値のフィールドが無くなります。先にほかの値を置いてください。	No value fields would remain. Add another value first.
+ピボットテーブルの削除	Delete PivotTable
+ 　	  
+## --- src/ui/dlg.rs
+{0}: 「{1}」は選べません。選べるもの: {2}	{0}: "{1}" is not an option. Options: {2}
+button: 「{0}」は選べません。選べるもの: {1}	button: "{0}" is not an option. Options: {1}
+ダイアログ	Dialog
+(すべて選択)	(Select All)
+キャンセル	Cancel
+色の選択	Select Color
+黒	Black
+白	White
+濃い赤	Dark Red
+黄	Yellow
+薄い緑	Light Green
+薄い青	Light Blue
+濃い青	Dark Blue
+なし・自動	None / Automatic
+その他の色...	More Colors...
+## --- src/ui/edit.rs
+変更しようとしているセルは保護されています。\n変更するには、[校閲] タブの [シートの保護] で保護を解除してください。	The cell you are trying to change is protected.\nTo change it, unprotect the sheet with [Protect Sheet] on the [Review] tab.
+図形 {0}	Shape {0}
+入力した内容に問題があります。\n{0}	There is a problem with what you entered.\n{0}
+{0}\n\n続けますか?	{0}\n\nContinue?
+名前: {0}	Name: {0}
+## --- src/ui/file.rs
+新しいウィンドウは AI からは開きません。open で同じウィンドウに開きます	AI cannot open a new window. Use open to open in the same window
+スプレッドシート (*.xlsx;*.xlsm;*.csv;*.tsv;*.txt)	Spreadsheets (*.xlsx;*.xlsm;*.csv;*.tsv;*.txt)
+すべてのファイル	All Files
+開く	Open
+テキスト・CSV の取り込み	Import Text / CSV
+テキスト (*.csv;*.tsv;*.txt)	Text (*.csv;*.tsv;*.txt)
+ファイルを開けません。\n{0}	Cannot open the file.\n{0}
+テキストの取り込み	Import Text
+区切り記号	Delimiters
+カンマ	Comma
+セミコロン	Semicolon
+スペース	Space
+データの種類	Data type
+自動で判断する	Detect automatically
+すべて文字列として取り込む（先頭の 0 を残す）	Import everything as text (keep leading zeros)
+取り込み先	Import to
+今選んでいるセルから	Starting at the selected cell
+（まだ保存していません）	(Not saved yet)
+\nサイズ: {0} KB	\nSize: {0} KB
+場所: {0}{1}\nシート: {2}	Location: {0}{1}\nSheets: {2}
+AI からの操作を受け付けます	Accepting commands from AI
+AI からの操作を受け付けません	Not accepting commands from AI
+Windows に合わせる	Match Windows
+画面の言語を切り替えました	Display language changed
+かるシート {0}\n{1}\n\n{2}	Karu Sheet {0}\n{1}\n\n{2}
+オープンソース ライセンス	Open Source Licenses
+このアプリと、含まれているソフトウェアのライセンスです。	Licenses for this app and the software it includes.
+新規　Ctrl+N	New  Ctrl+N
+開く...　Ctrl+O	Open...  Ctrl+O
+上書き保存　Ctrl+S	Save  Ctrl+S
+名前を付けて保存...　F12	Save As...  F12
+PDF として保存...	Save as PDF...
+印刷プレビューと印刷...　Ctrl+P	Print Preview and Print...  Ctrl+P
+ページ設定...	Page Setup...
+最近使ったファイル	Recent Files
+ファイルの情報	File Info
+ヘルプ　F1	Help  F1
+閉じる　Ctrl+W	Close  Ctrl+W
+ファイルの選択	Select File
+保存すると失われる内容があります: {0}	Some content will be lost when you save: {0}
+ブック (*.xlsx)	Workbook (*.xlsx)
+CSV シフト JIS (*.csv)	CSV Shift JIS (*.csv)
+タブ区切りテキスト (*.txt)	Tab-delimited text (*.txt)
+名前を付けて保存	Save As
+{0} は既にあります。置き換えますか?	{0} already exists. Replace it?
+この形式では、今表示しているシートの値だけが保存されます。	This format saves only the values of the current sheet.
+このファイルには、かるシートでは保存できない内容があります。上書きすると失われます。\n\n・{0}\n\n上書きしますか?（いいえ: 別の名前で保存）	This file contains content that Karu Sheet cannot save. It will be lost if you overwrite.\n\n- {0}\n\nOverwrite? (No: save with a different name)
+保存しました	Saved
+{0} への変更を保存しますか?	Save changes to {0}?
+前回、保存せずに終わったブックが残っています: {0}\n\n開きますか?\n（いいえ: この控えを削除します。キャンセル: 次の起動でまた聞きます）	A workbook from last time was closed without saving: {0}\n\nOpen it?\n(No: delete this backup. Cancel: ask again next launch)
+クリップボードを使えません。もう一度試してください。	Cannot use the clipboard. Try again.
+貼り付け先を選んで Ctrl+V を押してください	Select the destination and press Ctrl+V
+離れた範囲は、行か列がそろっているときだけコピーできます。	Multiple ranges can be copied only when their rows or columns line up.
+離れた範囲を値としてコピーしました	Copied multiple ranges as values
+範囲が大きすぎてコピーできません。	The range is too large to copy.
+クリップボードを使えません。ほかのアプリが使っているかもしれません。もう一度試してください。	Cannot use the clipboard. Another app may be using it. Try again.
+入力規則	Validation
+罫線を除くすべて	All except borders
+形式を選択して貼り付け	Paste Special
+演算	Operation
+しない	None
+減算	Subtract
+除算	Divide
+空白セルを無視する	Skip blanks
+切り取ったセルは、そのまま貼り付けることしかできません。	Cut cells can only be pasted as is.
+貼り付け先に既にデータがあります。置き換えますか?	The destination already contains data. Replace it?
+貼り付けられるデータがありません	Nothing to paste
+Ctrl+Q でオートフィルの方法（コピー・連続・書式のみなど）を変えられます	Press Ctrl+Q to change the AutoFill option (copy, series, formatting only, etc.)
+オートフィル	AutoFill
+セルのコピー	Copy Cells
+書式のみコピー（フィル）	Fill Formatting Only
+書式なしコピー（フィル）	Fill Without Formatting
+連続データ（週日単位）	Fill Weekdays
+連続データ（月単位）	Fill Months
+連続データ（年単位）	Fill Years
+縦棒グラフ	Column Chart
+折れ線グラフ	Line Chart
+スパークライン	Sparklines
+## --- src/ui/input.rs
+アウトライン	Outline
+幅: {0} ({1} ピクセル)	Width: {0} ({1} pixels)
+高さ: {0} ({1} ピクセル)	Height: {0} ({1} pixels)
+既にデータがあります。置き換えますか?	There is already data here. Replace it?
+図形の移動	Move Shape
+上書き保存 (Ctrl+S)	Save (Ctrl+S)
+元に戻す (Ctrl+Z)	Undo (Ctrl+Z)
+やり直し (Ctrl+Y)	Redo (Ctrl+Y)
+新しいシート (Shift+F11)	New Sheet (Shift+F11)
+{0}\nクリックで開きます。セルを選ぶには Ctrl を押しながらクリックします。	{0}\nClick to open. Ctrl+click to select the cell.
+数値が文字列として保存されています	Number stored as text
+テーブルの行の追加	Add Table Row
+#NULL!: 共通部分のない2つの範囲を指定しています	#NULL!: The two ranges you specified do not intersect
+#DIV/0!: 0 または空白のセルで割っています	#DIV/0!: Dividing by zero or a blank cell
+#VALUE!: 値の種類が正しくありません	#VALUE!: Wrong type of value
+#REF!: 参照先のセルがなくなっています	#REF!: The referenced cell no longer exists
+#NAME?: 関数や名前が見つかりません	#NAME?: Function or name not found
+#NUM!: 計算できない数値、または大きすぎる・小さすぎる数値です	#NUM!: Invalid number, or a number too large or too small
+#N/A: 値が見つかりません	#N/A: Value not found
+#SPILL!: 結果を書き出す先に、ほかのデータがあります	#SPILL!: Other data is in the way of the results
+#CALC!: 計算できない配列です	#CALC!: The array cannot be calculated
+## --- src/ui/mod.rs
+循環参照: {0}!{1}	Circular reference: {0}!{1}
+循環参照があります。\n数式が自分自身のセルを直接または間接的に参照しています: {0}!{1}	There is a circular reference.\nA formula refers to its own cell directly or indirectly: {0}!{1}
+{0}{1} - かるシート	{0}{1} - Karu Sheet
+やり直しました	Redone
+元に戻しました	Undone
+やりたいことを入力  Alt+Q	Search commands  Alt+Q
+## --- src/ui/obj.rs
+なし（集合）	None (clustered)
+積み上げ	Stacked
+100% 積み上げ	100% Stacked
+右	Right
+下	Bottom
+上	Top
+左	Left
+線形近似	Linear
+指数近似	Exponential
+対数近似	Logarithmic
+多項式近似	Polynomial
+累乗近似	Power
+移動平均	Moving Average
+グラフにするデータの範囲を選んでください。	Select the data range for the chart.
+図形の挿入	Insert Shape
+この形式の画像は使えません。PNG・JPEG・GIF・BMP を選んでください。	This image format is not supported. Choose PNG, JPEG, GIF or BMP.
+画像を読み込めませんでした。	Could not load the image.
+画像	Picture
+画像 (*.png;*.jpg;*.jpeg;*.gif;*.bmp)	Images (*.png;*.jpg;*.jpeg;*.gif;*.bmp)
+画像を開けません。\n{0}	Cannot open the image.\n{0}
+集合{0}	Clustered {0}
+積み上げ{0}	Stacked {0}
+100% 積み上げ{0}	100% Stacked {0}
+グラフの挿入	Insert Chart
+スパークラインの作成	Create Sparklines
+マーカーを付ける	Show markers
+データの行数か列数を、配置する場所の数と同じにしてください。	Make the number of data rows or columns match the number of location cells.
+配置する場所が正しくありません。	The location is not valid.
+(Web・ファイル・メール)	(Web, file, email)
+ハイパーリンク	Hyperlink
+表示文字列	Text to display
+アドレス	Address
+このブック内	Place in This Document
+セル番地	Cell reference
+リンクの解除	Remove Link
+メモ: {0}	Note: {0}
+常に表示する	Always show
+このシートにメモはありません。	There are no notes on this sheet.
+メモの表示	Show Notes
+記号と特殊文字	Symbols and Special Characters
+文字	Character
+または文字コード (U+)	Or character code (U+)
+グラフの種類の変更	Change Chart Type
+積み上げ（棒・面・折れ線）	Stacked (bar, area, line)
+線でつなぐ（散布図）	Connect with lines (scatter)
+なめらかな線にする	Smooth line
+塗りつぶす（レーダー）	Filled (radar)
+グラフの種類	Chart type
+系列の範囲が離れているため、切り替えられません。	Cannot switch because the series ranges are not contiguous.
+行/列の切り替え	Switch Row/Column
+グラフの書式設定	Format Chart
+横軸のラベル	Horizontal axis label
+縦軸のラベル	Vertical axis label
+凡例	Legend
+データ ラベルを表示する	Show data labels
+目盛線を表示する	Show gridlines
+対数目盛にする	Logarithmic scale
+縦軸の最小値（空欄は自動）	Vertical axis minimum (blank = auto)
+縦軸の最大値（空欄は自動）	Vertical axis maximum (blank = auto)
+グラフの書式	Chart Format
+系列の書式設定 - {0}	Format Data Series - {0}
+この系列だけの種類	Chart type for this series only
+グラフと同じ	Same as chart
+第 2 軸を使う	Use secondary axis
+近似曲線	Trendline
+系列の書式	Series Format
+画像として保存	Save as Picture
+PNG 画像 (*.png)	PNG image (*.png)
+グラフ.png	Chart.png
+画像を保存できませんでした。	Could not save the image.
+グラフの移動	Move Chart
+図形の削除	Delete Shape
+図形か画像を選んでください。	Select a shape or picture.
+グラフは回転できません。図形か画像を選んでください。	Charts cannot be rotated. Select a shape or picture.
+角度を指定...	Specify Angle...
+回転をなくす	Reset Rotation
+回転	Rotate
+角度（度、時計回り）	Angle (degrees, clockwise)
+角度を数値で入れてください。	Enter the angle as a number.
+図形の回転	Rotate Shape
+図形を選んでください。	Select a shape.
+重なりの順序	Order
+図形の文字	Shape Text
+文字のサイズ	Font size
+枠線なし	No outline
+サイズと書式	Size and Format
+幅 (ピクセル)	Width (pixels)
+高さ (ピクセル)	Height (pixels)
+線の太さ (ポイント)	Line weight (points)
+代替テキスト	Alt Text
+図形の書式	Format Shape
+データの選択	Select Data
+グラフ データの範囲	Chart data range
+系列	Series
+系列の編集	Edit Series
+系列名	Series name
+系列値（Y）	Series values (Y)
+項目ラベル（X）	Category labels (X)
+バブルの大きさ	Bubble size
+リンク先（ブラウザーやほかのファイル）を開く操作は AI からは実行できません	AI cannot open link targets (browser or other files)
+\n\n※ ほかのコンピューターの場所です。開くとそのコンピューターに Windows のサインイン情報が送られることがあります。	\n\nNote: This is a location on another computer. Opening it may send your Windows sign-in information to that computer.
+\n\n※ プログラム（実行ファイル）です。	\n\nNote: This is a program (executable file).
+次の場所を開きます。信頼できる相手のファイルですか?\n\n{0}{1}{2}	The following will be opened. Is this file from a trusted source?\n\n{0}{1}{2}
+## --- src/ui/palette.rs
+新規	New
+空のブック (Ctrl+N)	Blank workbook (Ctrl+N)
+ファイルを開く (Ctrl+O)	Open a file (Ctrl+O)
+上書き保存	Save
+保存 (Ctrl+S)	Save (Ctrl+S)
+形式を選んで保存 (F12)	Save in a chosen format (F12)
+PDF として保存	Save as PDF
+PDF ファイルに書き出す	Export to a PDF file
+元に戻す	Undo
+やり直し	Redo
+アイコン バーの表示	Show Icon Bar
+アウトライン記号の表示	Show Outline Symbols
+グループの + − を出す・しまう (Ctrl+8)	Show or hide group + / - buttons (Ctrl+8)
+図形とグラフの表示	Show Shapes and Charts
+図形・グラフ・画像を出す・隠す (Ctrl+6)	Show or hide shapes, charts and pictures (Ctrl+6)
+キー操作の一覧	Keyboard Shortcuts
+よく使うキー	Common shortcut keys
+このアプリと含まれるソフトウェアのライセンス	Licenses for this app and the software it includes
+セルを挿入してずらす (Ctrl++)	Insert cells and shift (Ctrl++)
+行の挿入	Insert Rows
+列の挿入	Insert Columns
+セルを削除してずらす (Ctrl+-)	Delete cells and shift (Ctrl+-)
+行の削除	Delete Rows
+列の削除	Delete Columns
+今のシートを削除	Delete current sheet
+今のシートを複製	Duplicate current sheet
+シートの名前を変える	Rename sheet
+シートの順番を変える・複製する	Move or copy sheet
+シートの札の色	Tab Color
+シートを隠す	Hide Sheet
+隠したシートを出す	Unhide Sheet
+作業グループにする	Group Sheets
+1 つのシートだけを選ぶ	Select a single sheet
+行の高さを数で指定	Set row height
+中身に合わせる	AutoFit
+列の幅を数で指定	Set column width
+既定の列幅	Default Width
+シートの標準の幅	Standard column width for the sheet
+行を隠す (Ctrl+9)	Hide Rows (Ctrl+9)
+隠した行を出す (Ctrl+Shift+9)	Unhide Rows (Ctrl+Shift+9)
+列を隠す (Ctrl+0)	Hide Columns (Ctrl+0)
+隠した列を出す (Ctrl+Shift+0)	Unhide Columns (Ctrl+Shift+0)
+表示形式・配置・フォント・罫線・塗りつぶし・保護 (Ctrl+1)	Number, alignment, font, border, fill, protection (Ctrl+1)
+下方向へコピー	Fill Down
+右方向へコピー	Fill Right
+上のセルへ	Fill Up
+左のセルへ	Fill Left
+連続データの作成	Series
+増分と停止値を決めて埋める	Fill with a step value and stop value
+値・書式・メモ・リンク	Values, formats, notes, links
+書式だけ消す	Clear Formats
+Delete と同じ	Same as Delete
+メモだけ消す	Clear Notes
+リンクだけ消す	Clear Hyperlinks
+値・書式・演算・行列の入れ替えなど	Values, formats, operations, transpose, etc.
+番地や名前へ移動 (Ctrl+G)	Go to a reference or name (Ctrl+G)
+条件を選択してジャンプ	Go To Special
+空白・数式・定数・エラーなどを選ぶ	Select blanks, formulas, constants, errors, etc.
+日付の表示形式	Date format
+今日の日付	Today's date
+今の時刻	Current time
+同じ列の値から選んで入れる	Pick from values in the same column
+アクティブ セル領域の選択	Select Current Region
+すべて選択	Select All
+選択範囲の角へ移動	Move to corner of selection
+参照元のセルを選択	Select Precedents
+参照先のセルを選択	Select Dependents
+文字列を数値に変換	Convert Text to Number
+数字の文字列を数にする	Turn numeric text into numbers
+クイック分析	Quick Analysis
+グラフ・合計・テーブルなど (Ctrl+Q)	Charts, totals, tables, etc. (Ctrl+Q)
+新しいシートにグラフ	Chart on new sheet
+数式バーの拡大・縮小	Expand/Collapse Formula Bar
+1 行目を固定	Freeze Top Row
+A 列を固定	Freeze First Column
+図形・画像	Shapes / Pictures
+回転の角度を指定	Specify rotation angle
+テーブルを範囲に変換	Convert to Range
+テーブルを普通のセルに戻す	Turn the table back into normal cells
+AI からの操作を受け付ける	Accept Commands from AI
+karusheet.exe ai でこのウィンドウを操作できるようにする（この PC の自分だけ）	Allow karusheet.exe ai to control this window (only you, on this PC)
+言語 (Language)	Language
+画面の言語: 日本語 / English / Windows に合わせる	Display language: Japanese / English / Match Windows
+場所・大きさ・シートの数	Location, size, sheet count
+書式・編集	Format / Edit
+印刷・ページ	Print / Page
+確認・保護	Review / Protect
+グラフ	Chart
+図形	Shape
+ピボット	Pivot
+{0}のコマンド	{0} Commands
+{0}  ・ Backspace で戻る	{0}  / Backspace to go back
+見つかったコマンド	Commands found
+選んだものへのアクション・分類	Actions and categories for the selection
+よく使うもの・分類	Frequently used and categories
+## --- src/ui/pop.rs
+ポップアップ	Popup
+テーマの色	Theme Colors
+標準の色	Standard Colors
+## --- src/ui/print.rs
+はがき	Postcard
+レター	Letter
+リーガル	Legal
+タブロイド	Tabloid
+印刷...	Print...
+縦/横の切り替え	Portrait/Landscape
+ブック全体/シート	Entire Workbook/Sheet
+◀ 前のページ	◀ Previous Page
+次のページ ▶	Next Page ▶
+{0} / {1} ページ	Page {0} / {1}
+印刷するデータがありません	Nothing to print
+印刷プレビュー	Print Preview
+印刷の向き	Orientation
+印刷は AI からは実行できません。PDF は export（format: pdf）で保存できます	AI cannot print. Save a PDF with export (format: pdf)
+印刷するデータがありません。	Nothing to print.
+プリンターが見つかりません。Windows の設定でプリンターを追加してください。	No printer found. Add a printer in Windows Settings.
+印刷	Print
+印刷できませんでした。	Could not print.
+保存するデータがありません。	Nothing to save.
+PDF を保存しました	PDF saved
+PDF を保存できませんでした。\nWindows の PDF 印刷機能（Print to PDF）が有効か、ファイルをほかのアプリで開いていないか確認してください。	Could not save the PDF.\nCheck that Windows "Print to PDF" is enabled and that the file is not open in another app.
+標準（上下 1.91 cm、左右 1.78 cm）	Normal (top/bottom 1.91 cm, left/right 1.78 cm)
+広い（上下左右 2.54 cm）	Wide (all sides 2.54 cm)
+狭い（上下 1.91 cm、左右 0.64 cm）	Narrow (top/bottom 1.91 cm, left/right 0.64 cm)
+ユーザー設定の余白...	Custom Margins...
+余白	Margins
+縦	Portrait
+✓縦	✓Portrait
+✓横	✓Landscape
+横	Landscape
+{0}{1}（{2} × {3} mm）	{0}{1} ({2} x {3} mm)
+用紙サイズ	Size
+印刷範囲の設定	Set Print Area
+印刷範囲のクリア	Clear Print Area
+印刷範囲	Print Area
+改ページの挿入	Insert Page Break
+改ページの解除	Remove Page Break
+すべての改ページを解除	Reset All Page Breaks
+改ページを入れる位置（次のページの先頭になるセル）を選んでください。	Select where to insert the page break (the cell that starts the next page).
+拡大縮小	Scale
+拡大縮小印刷	Scale to Fit
+枠線の印刷	Print Gridlines
+見出しの印刷	Print Headings
+ページ設定	Page Setup
+ページ	Page
+倍率を指定	Adjust to
+ページ数に合わせる	Fit to pages
+倍率 (%)	Scale (%)
+横のページ数（空欄は自由）	Pages wide (blank = automatic)
+縦のページ数（空欄は自由）	Pages tall (blank = automatic)
+左 (cm)	Left (cm)
+右 (cm)	Right (cm)
+上 (cm)	Top (cm)
+下 (cm)	Bottom (cm)
+ヘッダー (cm)	Header (cm)
+フッター (cm)	Footer (cm)
+ページの中央に印刷する（水平）	Center on page horizontally
+ページの中央に印刷する（垂直）	Center on page vertically
+タイトル行（例 $1:$1）	Rows to repeat at top (e.g. $1:$1)
+タイトル列（例 $A:$A）	Columns to repeat at left (e.g. $A:$A)
+枠線を印刷する	Print gridlines
+行列番号を印刷する	Print row and column headings
+ヘッダー/フッター	Header/Footer
+ヘッダー	Header
+フッター	Footer
+&L 左  &C 中央  &R 右  &P ページ番号  &N 総ページ数\n&D 日付  &T 時刻  &F ファイル名  &A シート名\n例: &L&A&R&P / &N ページ	&L left  &C center  &R right  &P page number  &N total pages\n&D date  &T time  &F file name  &A sheet name\nExample: &L&A&RPage &P / &N
+## --- src/ui/ribbon.rs
+ホーム	Home
+貼り付け (Ctrl+V)	Paste (Ctrl+V)
+切り取り (Ctrl+X)	Cut (Ctrl+X)
+コピー (Ctrl+C)	Copy (Ctrl+C)
+書式コピー	Format Painter
+書式のコピー/貼り付け（ダブルクリックで連続）	Copy and paste formatting (double-click to apply repeatedly)
+フォント サイズの拡大	Increase Font Size
+フォント サイズの縮小	Decrease Font Size
+太字 (Ctrl+B)	Bold (Ctrl+B)
+斜体 (Ctrl+I)	Italic (Ctrl+I)
+下線 (Ctrl+U)	Underline (Ctrl+U)
+取り消し線 (Ctrl+5)	Strikethrough (Ctrl+5)
+上揃え	Top Align
+上下中央揃え	Middle Align
+下揃え	Bottom Align
+左揃え	Align Left
+右揃え	Align Right
+インデントを減らす	Decrease Indent
+インデントを増やす	Increase Indent
+結合	Merge
+通貨表示形式	Currency Format
+パーセント スタイル	Percent Style
+桁区切りスタイル	Comma Style
+小数点以下の表示桁数を増やす	Increase Decimal
+小数点以下の表示桁数を減らす	Decrease Decimal
+テーブルとして書式設定 (Ctrl+T)	Format as Table (Ctrl+T)
+セル・行・列・シートの挿入	Insert cells, rows, columns or sheets
+セル・行・列・シートの削除	Delete cells, rows, columns or sheets
+行の高さ・列の幅・表示・保護など	Row height, column width, visibility, protection, etc.
+合計 (Alt+=)	Sum (Alt+=)
+下・右へコピー、連続データ	Fill down/right, series
+書式・内容・メモのクリア	Clear formats, contents, notes
+並べ替えとフィルター	Sort & Filter
+検索と選択	Find & Select
+検索・置換・ジャンプ	Find, replace, go to
+ピボット\nテーブル	Pivot\nTable
+ピボットテーブルの挿入	Insert PivotTable
+テーブルの挿入 (Ctrl+T)	Insert Table (Ctrl+T)
+画像の挿入	Insert Picture
+テキスト\nボックス	Text\nBox
+テキスト ボックスの挿入	Insert Text Box
+円グラフ	Pie Chart
+すべての\nグラフ	All\nCharts
+グラフの種類を選んで挿入	Choose a chart type to insert
+折れ線スパークライン	Line Sparkline
+縦棒スパークライン	Column Sparkline
+勝敗スパークライン	Win/Loss Sparkline
+リンク	Link
+ハイパーリンク (Ctrl+K)	Hyperlink (Ctrl+K)
+メモの挿入と編集 (Shift+F2)	Insert and edit notes (Shift+F2)
+ヘッダーと\nフッター	Header &\nFooter
+ヘッダーとフッター	Header & Footer
+記号と\n特殊文字	Symbols &\nSpecial Characters
+ページ レイアウト	Page Layout
+印刷の\n向き	Orien-\ntation
+縦向き・横向き	Portrait or landscape
+印刷範囲の設定・解除	Set or clear print area
+改ページ	Breaks
+改ページの挿入・解除	Insert or remove page breaks
+印刷\nタイトル	Print\nTitles
+各ページに繰り返す行と列	Rows and columns to repeat on each page
+横を1ページに収める	Fit Width on 1 Page
+横幅を1ページに合わせる	Fit width to 1 page
+全体を1ページに収める	Fit Sheet on 1 Page
+シート全体を1ページに合わせる	Fit entire sheet to 1 page
+印刷の倍率	Print scale
+枠線を印刷	Print Gridlines
+見出しを印刷	Print Headings
+選んだ図形を最前面へ	Bring selected shape to front
+選んだ図形を最背面へ	Send selected shape to back
+ページ\n設定	Page\nSetup
+印刷\nプレビュー	Print\nPreview
+印刷プレビュー (Ctrl+P)	Print Preview (Ctrl+P)
+関数の\n挿入	Insert\nFunction
+関数の挿入 (Shift+F3)	Insert Function (Shift+F3)
+オート\nSUM	Auto\nSum
+fn:財務	fn:Financial
+財務関数	Financial functions
+fn:論理	fn:Logical
+論理関数	Logical functions
+fn:文字列	fn:Text
+文字列操作	Text
+文字列操作関数	Text functions
+fn:日付/時刻	fn:Date & Time
+日付/時刻関数	Date & Time functions
+fn:検索/行列	fn:Lookup & Reference
+検索/行列関数	Lookup & Reference functions
+fn:数学/三角	fn:Math & Trig
+数学/三角関数	Math & Trig functions
+fn:統計	fn:Statistical
+統計関数	Statistical functions
+fn:エンジニアリング	fn:Engineering
+エンジニアリング関数	Engineering functions
+fn:情報	fn:Information
+情報・その他	Information / Other
+情報関数・データベース関数	Information and database functions
+名前の\n管理	Name\nManager
+名前の管理 (Ctrl+F3)	Name Manager (Ctrl+F3)
+選択範囲から作成	Create from Selection
+見出しから名前を作る	Create names from headings
+参照元のトレース	Trace Precedents
+参照先のトレース	Trace Dependents
+矢印の削除	Remove Arrows
+トレース矢印の削除	Remove trace arrows
+数式の表示	Show Formulas
+数式の表示 (Ctrl+Shift+@)	Show Formulas (Ctrl+Shift+@)
+エラー チェック	Error Checking
+数式を順に計算して見る	Step through formula calculation
+ウォッチ\nウィンドウ	Watch\nWindow
+離れたセルの値を見張る	Watch values of distant cells
+再計算実行	Calculate Now
+再計算 (F9)	Calculate (F9)
+自動・手動・反復計算	Automatic, manual, iterative calculation
+テキスト/CSV\nから	From\nText/CSV
+昇順に並べ替え	Sort Ascending
+降順に並べ替え	Sort Descending
+条件を決めて並べ替え	Custom sort
+フィルター (Ctrl+Shift+L)	Filter (Ctrl+Shift+L)
+フィルターの条件をクリア	Clear filter criteria
+フィルターを適用し直す	Reapply filter
+詳細設定	Advanced
+条件範囲を使う抽出	Filter using a criteria range
+区切り\n位置	Text to\nColumns
+1つの列を複数に分ける	Split one column into several
+例にならって入力 (Ctrl+E)	Flash Fill (Ctrl+E)
+複数の範囲を1つに集計	Consolidate multiple ranges into one
+無効データのマーク	Circle Invalid Data
+入力規則に合わないセルを赤で囲む	Circle cells that break validation rules in red
+結果から入力値を逆算	Goal Seek
+シナリオの管理	Scenario Manager
+値の組み合わせを切り替え	Switch between sets of values
+入力を変えた結果の一覧	Table of results for changing inputs
+予測\nシート	Forecast\nSheet
+時系列の予測	Time series forecast
+グループ化 (Alt+Shift+→)	Group (Alt+Shift+Right)
+グループ解除 (Alt+Shift+←)	Ungroup (Alt+Shift+Left)
+項目ごとに小計を入れる	Insert subtotals for each group
+ピボットテーブルの更新 (Alt+F5)	Refresh PivotTable (Alt+F5)
+校閲	Review
+ブックの\n統計情報	Workbook\nStatistics
+セルや数式の数	Counts of cells and formulas
+互換性\nチェック	Check\nCompatibility
+保存で失われる機能を調べる	Find features lost when saving
+メモの\n編集	Edit\nNote
+前へ	Previous
+前のメモ	Previous note
+次へ	Next
+次のメモ	Next note
+すべてのメモの表示	Show All Notes
+シートの\n保護	Protect\nSheet
+シートの保護・解除	Protect or unprotect sheet
+ブックの\n保護	Protect\nWorkbook
+シート構成の保護・解除	Protect or unprotect workbook structure
+セルの\nロック	Lock\nCell
+保護したときに編集できないセルにする	Make cells uneditable when protected
+目盛線	Gridlines
+目盛線の表示	Show gridlines
+見出し	Headings
+行列番号の表示	Show row and column headings
+数式バー	Formula Bar
+数式バーの表示	Show formula bar
+ゼロ値	Zero Values
+0 の値を表示する	Show zero values
+改ページ プレビュー	Page Break Preview
+ページの区切りを線で示す	Show page breaks as lines
+表示倍率	Zoom
+100% 表示	100%
+選択範囲に\n合わせる	Zoom to\nSelection
+選択範囲に合わせて拡大	Zoom to fit selection
+ウィンドウ\n枠の固定	Freeze\nPanes
+分割	Split
+選んだセルの上と左で画面を分け、別々にスクロール	Split the view above and left of the selected cell to scroll separately
+新しい\nウィンドウ	New\nWindow
+空のブックを別のウィンドウで開く	Open a blank workbook in a new window
+全画面	Full Screen
+リボンをたたむ (Ctrl+F1)	Collapse Ribbon (Ctrl+F1)
+種類の\n変更	Change\nType
+データの\n選択	Select\nData
+系列と項目の範囲	Series and category ranges
+行/列の\n切り替え	Switch\nRow/Column
+グラフの\n書式	Format\nChart
+タイトル・軸・凡例など	Title, axes, legend, etc.
+系列の\n書式	Format\nSeries
+色・第2軸・近似曲線・複合グラフ	Color, secondary axis, trendline, combo chart
+データ ラベル	Data Labels
+値の表示	Show values
+凡例の表示	Show legend
+画像として\n保存	Save as\nPicture
+PNG 画像として保存	Save as PNG image
+シートへ\n移動	Move to\nSheet
+別のシートへ移動	Move to another sheet
+削除 (Delete)	Delete (Delete)
+文字の\n編集	Edit\nText
+図形の中の文字	Text inside the shape
+塗り	Fill
+図形の塗りつぶし	Shape Fill
+枠線	Outline
+図形の枠線の色	Shape outline color
+サイズと\n書式	Size &\nFormat
+大きさ・線の太さ・代替テキスト	Size, line weight, alt text
+最前面へ	Bring to Front
+最背面へ	Send to Back
+右へ 90 度（▼で角度の指定）	Rotate right 90 degrees (use the arrow to set an angle)
+テーブル名の変更	Rename Table
+サイズ\n変更	Resize\nTable
+テーブルの範囲の変更	Change the table range
+集計行の表示	Total Row
+縞模様の表示	Banded Rows
+フィルター ボタン	Filter Button
+フィルター ボタンの表示	Show filter buttons
+最初の列を強調	First Column
+最初の列を太字に	Bold the first column
+最後の列を強調	Last Column
+最後の列を太字に	Bold the last column
+重複の\n削除	Remove\nDuplicates
+ピボットで\n集計	Summarize with\nPivotTable
+ピボットテーブルで集計	Summarize with PivotTable
+範囲に\n変換	Convert\nto Range
+ふつうの範囲に戻す	Turn back into a normal range
+フィールド\nの設定	Field\nSettings
+行・列・値の配置	Arrange rows, columns and values
+表示する項目	Items to show
+日付の\nグループ化	Group\nDates
+年・四半期・月でまとめる	Group by year, quarter, month
+集計\nフィールド	Calculated\nField
+フィールドどうしを計算した値を足す	Add a value calculated from other fields
+元のデータから作り直す	Rebuild from the source data
+明細の\n表示	Show\nDetails
+選んだ値のもとになった行	Rows behind the selected value
+ピボット\nグラフ	Pivot\nChart
+集計結果をグラフにする	Chart the summary
+その他のコマンド	More Commands
+## --- src/ui/view.rs
+図形を描く範囲をドラッグしてください	Drag to draw the shape
+書式を付ける範囲を選んでください	Select the range to format
+再計算 (F9) が必要です	Recalculation (F9) needed
+準備完了	Ready
+End モード	End Mode
+選択範囲の拡張	Extend Selection
+作業グループ	Group
+　{0}	  {0}
+データの個数: {0}	Count: {0}
+平均: {0}　データの個数: {1}　最小: {2}　最大: {3}　合計: {4}	Average: {0}  Count: {1}  Min: {2}  Max: {3}  Sum: {4}
+ウォッチ（数式タブから追加・削除）	Watch (add/remove from the Formulas tab)
+会計	Accounting
+短い日付	Short Date
+長い日付	Long Date
+和暦	Japanese calendar
+曜日付き日付	Date with Weekday
+分数	Fraction
+指数	Scientific
+ユーザー定義	Custom
